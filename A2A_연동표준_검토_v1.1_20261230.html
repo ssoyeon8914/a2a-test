@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A2A 연동 표준 채택 검토 v1.1 (2026-12-30)</title>
+<meta name="claude:search" content="A2A 연동 표준 채택 검토. A2A는 에이전트끼리 메시지를 주고받는 형식만 정합니다. 어떤 에이전트를 믿을지, 어떤 데이터를 넘겨도 되는지, 장애가 나면 누가 책임지는지는 규격 밖의 일입니다. 그래서 A2A를 표준으로 정하려면 아래 10개 분야의 사내 규칙을 함께 만들어야 합니다. 그중 세 가지는 첫 연동을 시작하기 전에 정해야 합니다. 나머지는 시범 연동을 하면서 채워도 됩니다. 색 띠로 구획을 나눈 기술 설계 문서 페이지.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@800&family=Instrument+Sans:wght@400;600&family=Noto+Sans+KR:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#120d0b);--ink:light-dark(#111,#f2ece8);--mute:light-dark(#5c5c5c,#b3a9a3);--line:light-dark(#e3e3e3,#33291f);--soft:light-dark(#f5f5f4,#1d1612);--red:light-dark(#ff4a1c,#ff6a40);--onred:#fff;--blk:light-dark(#111,#f2ece8);--onblk:light-dark(#fff,#120d0b);--codebg:light-dark(#f5f5f4,#1d1612)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;word-break:keep-all;background:var(--bg);color:var(--ink);font:16px/1.65 "Instrument Sans","Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.pnum{font-family:"Sofia Sans Condensed","Noto Sans KR",sans-serif;font-weight:800;line-height:1.05}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere;font:.9em/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}html{scroll-padding-top:72px;scroll-behavior:smooth}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.hero{max-width:1240px;margin:0 auto;padding:40px 20px 32px}
+.meta{color:var(--mute);font-size:14px;margin:0 0 10px}
+.hero h1{font-size:clamp(34px,6vw,52px);margin:0 0 16px}
+.lead{font-size:18px;max-width:68ch;margin:0 0 24px}.lead p{margin:0 0 10px}
+.own{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:0 0 28px}
+.own div{padding:16px 18px;border-radius:6px}
+.own b{display:block;font-size:15px;margin-bottom:4px}
+.own p{margin:0;font-size:15px}
+.o-blk{background:var(--blk);color:var(--onblk)}
+.o-red{background:var(--red);color:var(--onred)}
+.o-soft{background:var(--soft);border:1px solid var(--line)}
+.arch{margin:0;border:1px solid var(--line);border-radius:8px;padding:20px;background:var(--soft)}
+.arch h2{font-size:22px;margin:0 0 4px}
+.arch .cap{color:var(--mute);font-size:14px;margin:0 0 16px}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 32px;position:relative}
+.box{background:var(--bg);border:1.5px solid var(--blk);border-radius:8px;padding:12px 14px;position:relative}
+.box b{display:block;font-size:15px}
+.box span{display:block;font-size:13px;color:var(--mute);line-height:1.45;margin-top:2px}
+.box.ext{border-color:var(--red);background:var(--red);color:var(--onred)}
+.box.ext span{color:var(--onred);opacity:.9}
+.r1 .box:not(:last-child)::after{content:"";position:absolute;top:50%;right:-30px;width:26px;border-top:2px solid var(--blk)}
+.r1 .box:not(:last-child)::before{content:"";position:absolute;top:calc(50% - 5px);right:-31px;border:5px solid transparent;border-left:7px solid var(--blk);border-right:0}
+.r1 .box.k3::after{border-top-style:dashed;border-color:var(--red)}
+.r1 .box.k3::before{border-left-color:var(--red)}
+.tag{font-style:normal;position:absolute;top:-22px;right:-34px;font-size:12px;color:var(--red);font-weight:600;white-space:nowrap}
+.r1,.r2{display:contents}
+.k2b{grid-column:2}.k3b{grid-column:3}
+.k2b::before,.k3b::before{content:"";position:absolute;left:50%;top:-30px;height:26px;border-left:2px solid var(--blk)}
+.box.db{border-style:dashed}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:16px;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:6px}
+@media(max-width:760px){.flow{grid-template-columns:minmax(0,1fr);gap:22px}.k2b,.k3b{grid-column:1}.r1 .box:not(:last-child)::after{top:auto;bottom:-20px;right:auto;left:50%;width:0;height:16px;border-top:0;border-left:2px solid var(--blk)}.r1 .box:not(:last-child)::before{top:auto;bottom:-22px;right:auto;left:calc(50% - 4px);border:5px solid transparent;border-top:7px solid var(--blk);border-bottom:0}.r1 .box.k3::after{border-left:2px dashed var(--red)}.r1 .box.k3::before{border-top-color:var(--red)}.tag{top:auto;bottom:-20px;right:auto;left:calc(50% + 12px)}.k2b::before,.k3b::before{display:none}}
+</style>
+<header class="hero">
+<p class="meta">v1.1 · 2026-12-30 · 원본 A2A_연동표준_검토_v1.1_20261230.md · 근거 a2a-test 저장소 테스트 (a2a-sdk 1.4.1, A2A 1.0)</p>
+<h1>A2A 연동 표준 채택 검토</h1>
+<div class="lead"><p>A2A는 에이전트끼리 메시지를 주고받는 형식만 정합니다. 어떤 에이전트를 믿을지, 어떤 데이터를 넘겨도 되는지, 장애가 나면 누가 책임지는지는 규격 밖의 일입니다. 그래서 A2A를 표준으로 정하려면 아래 10개 분야의 사내 규칙을 함께 만들어야 합니다.</p>
+<p>그중 세 가지는 첫 연동을 시작하기 전에 정해야 합니다. 나머지는 시범 연동을 하면서 채워도 됩니다.</p></div>
+<div class="own"><div class="o-red"><b>보안팀</b><p>인증 방식과 데이터 반출 기준을 첫 연동 전에 함께 정합니다.</p></div><div class="o-blk"><b>개발 담당</b><p>규격 버전과 필수 기능을 고정하고, 테스트 코드의 운영 전 변경 5곳을 반영합니다.</p></div><div class="o-soft"><b>인프라팀</b><p>방화벽, DMZ, 프록시 경유와 스트리밍 버퍼링 설정을 맞춥니다.</p></div></div>
+<figure class="arch" aria-label="A2A 규격이 정하는 범위와 사내 규칙이 정할 범위">
+<h2>A2A는 가운데 메시지만 정하고, 양쪽 끝은 사내 규칙이 정한다</h2>
+<p class="cap">주홍 점선이 규격이 정하는 범위입니다. 나머지 박스는 모두 따로 정해야 합니다.</p>
+<div class="flow">
+<div class="r1">
+<div class="box"><b>호출하는 에이전트</b><span>우리 서비스. 데이터 등급 확인, 보내기 전 가리기</span></div>
+<div class="box"><b>사내 등록소</b><span>카드 등록 승인, 허용 목록, 담당자와 SLA</span></div>
+<div class="box k3"><b>A2A 메시지</b><span>고정한 규격 버전, 인증 토큰, 작업 상태</span><em class="tag">규격이 정하는 범위</em></div>
+<div class="box ext"><b>상대 서비스 에이전트</b><span>뒤에서 쓰는 외부 LLM과 데이터 처리 약정 확인</span></div>
+</div>
+<div class="r2">
+<div class="box k2b db"><b>감사 기록</b><span>누가, 어떤 데이터를, 어느 에이전트에 넘겼는지</span></div>
+<div class="box k3b"><b>네트워크 경계</b><span>방화벽, DMZ, 프록시, 스트리밍 버퍼링</span></div>
+</div>
+</div>
+<div class="legend"><span><i style="background:var(--blk)"></i>사내에서 정할 것</span><span><i style="background:var(--red)"></i>상대 서비스</span></div>
+</figure>
+
+</header>
+
+<style>
+.nav{position:relative;z-index:5;background:var(--bg);border-block:1px solid var(--line)}
+.nav .scroll{display:flex;gap:8px;max-width:1240px;margin:0 auto;padding:10px 20px}
+.pl{flex:none;text-decoration:none;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;border:1.5px solid var(--blk);min-height:40px;display:inline-flex;align-items:center}
+.pl.t-blk{background:var(--blk);color:var(--onblk)}
+.pl.t-red{background:var(--red);border-color:var(--red);color:var(--onred)}
+.pl:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media(min-width:900px){.nav{position:sticky;top:0}}
+</style>
+<nav class="nav" aria-label="부 이동"><div class="scroll"><a href="#p1" class="pl t-red">먼저 정할 것</a><a href="#p2" class="pl t-soft">검토 근거</a><a href="#p3" class="pl t-blk">분야별 항목</a><a href="#p4" class="pl t-blk">코드 변경</a><a href="#p5" class="pl t-soft">다음 단계</a></div></nav>
+
+<style>
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px 80px;display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
+.toc{display:none}
+@media(min-width:1100px){.wrap{grid-template-columns:240px minmax(0,1fr)}.toc{display:block;position:sticky;top:72px;align-self:start;max-height:calc(100vh - 90px);overflow:auto;padding-top:32px;font-size:14px}}
+.tocg{margin-bottom:18px}
+.toch{display:block;font-weight:600;text-decoration:none;padding:4px 0 4px 10px;border-left:4px solid var(--blk)}
+.tocg.t-red .toch{border-color:var(--red)}
+.tocg.t-soft .toch{border-color:var(--line)}
+.toc ol{list-style:none;margin:4px 0 0;padding:0 0 0 14px}
+.toc li a{display:block;text-decoration:none;color:var(--mute);padding:3px 0;line-height:1.4}
+.toc li a:hover,.toc li a.on{color:var(--ink)}
+.toc li a.on{font-weight:600}
+.part{margin-top:40px}
+.phead{display:flex;align-items:baseline;gap:14px;padding:18px 22px;border-radius:8px;margin-bottom:8px;background:var(--soft);border:1px solid var(--line)}
+.part.t-blk .phead{background:var(--blk);color:var(--onblk);border-color:var(--blk)}
+.part.t-red .phead{background:var(--red);color:var(--onred);border-color:var(--red)}
+.pnum{font-size:20px;opacity:.75}
+.phead h2{font-size:clamp(26px,4vw,38px);margin:0}
+.pbody{max-width:900px}
+.pbody>p:first-child{font-size:17px;color:var(--mute)}
+.pbody h3{font-size:24px;line-height:1.2;margin:44px 0 10px;padding-top:14px;border-top:2px solid var(--blk)}
+.part.t-red .pbody h3{border-color:var(--red)}
+.pbody h4{font-size:17px;margin:28px 0 6px}
+.pbody p,.pbody li{max-width:72ch}
+.pbody ul,.pbody ol{padding-inline-start:1.4em}
+.pbody li{margin:4px 0}
+.pbody li ul{margin:4px 0}
+.pbody :not(pre)>code{background:var(--codebg);padding:1px 5px;border-radius:4px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:12px 0}
+th,td{text-align:start;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{font-weight:600;border-bottom:2px solid var(--blk);white-space:nowrap}
+tbody tr:hover{background:var(--soft)}
+.code{position:relative;margin:12px 0}
+.code pre{background:var(--codebg);border:1px solid var(--line);border-radius:6px;padding:16px;margin:0;line-height:1.5}
+.code pre code{overflow-wrap:normal;white-space:pre}
+.copy{position:absolute;top:8px;right:8px;font:600 13px/1 inherit;font-family:inherit;padding:8px 12px;min-height:34px;border-radius:4px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.copy:hover{border-color:var(--blk)}
+.foot{color:var(--mute);font-size:13px;border-top:1px solid var(--line);padding-top:16px;margin-top:56px}
+</style>
+<div class="wrap">
+<aside class="toc" aria-label="목차"><div class="tocg t-red"><a class="toch" href="#p1">먼저 정할 것</a><ol></ol></div><div class="tocg t-soft"><a class="toch" href="#p2">검토 근거</a><ol></ol></div><div class="tocg t-blk"><a class="toch" href="#p3">분야별 항목</a><ol><li><a href="#s1">1. 버전과 규격 범위</a></li><li><a href="#s2">2. 에이전트 찾기와 신뢰</a></li><li><a href="#s3">3. 인증과 권한</a></li><li><a href="#s4">4. 데이터와 보안</a></li><li><a href="#s5">5. 네트워크와 인프라</a></li><li><a href="#s6">6. 작업 흐름</a></li><li><a href="#s7">7. 오류와 장애</a></li><li><a href="#s8">8. 운영</a></li><li><a href="#s9">9. 거버넌스와 계약</a></li><li><a href="#s10">10. 테스트와 검증</a></li></ol></div><div class="tocg t-blk"><a class="toch" href="#p4">코드 변경</a><ol></ol></div><div class="tocg t-soft"><a class="toch" href="#p5">다음 단계</a><ol></ol></div></aside>
+<main>
+<section class="part t-red" id="p1"><header class="phead"><span class="pnum">1</span><h2>먼저 정할 것</h2></header><div class="pbody"><div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>먼저 정할 것</th>
+<th>정하지 않으면 생기는 문제</th>
+<th>협의 부서</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>인증 방식</td>
+<td>서비스마다 다른 방식으로 붙어 나중에 바꾸기 어려움</td>
+<td>보안팀 (ADFS 연동 포함)</td>
+</tr>
+<tr>
+<td>데이터 반출 기준</td>
+<td>상대 에이전트 뒤의 외부 LLM으로 사내 데이터가 넘어감</td>
+<td>보안팀</td>
+</tr>
+<tr>
+<td>규격 버전과 필수 기능</td>
+<td>버전이 다른 에이전트끼리 호출이 실패함</td>
+<td>개발 담당</td>
+</tr>
+</tbody>
+</table></div></div></section>
+<section class="part t-soft" id="p2"><header class="phead"><span class="pnum">2</span><h2>검토 근거</h2></header><div class="pbody"><p>이 문서는 2026-12-28~30에 <code>a2a-test</code> 저장소에서 진행한 테스트를 근거로 썼습니다. 구성은 Coordinator 에이전트가 요청을 받아 Echo, Claude, Calc 에이전트 중 하나를 골라 일을 넘기는 방식입니다. <code>a2a-sdk</code> 1.4.1(A2A 1.0)과 A2A Inspector 1.0.0-alpha.2로 동작을 확인했습니다. 테스트를 어떻게 진행했는지는 <code>A2A_테스트_작업기록_v1.3_20261230.md</code>에 적어 두었습니다.</p>
+<p>테스트 중 표준 검토와 직접 관련된 것을 확인했습니다.</p>
+<ul>
+<li>SDK 0.x와 1.0은 상태 값 이름과 메서드명이 달라서 0.x 예제가 1.0에서 그대로 동작하지 않았습니다.</li>
+<li>Inspector의 Host agent 기능은 켜기만 해도 메시지와 카드 내용을 Gemini로 보냈습니다.</li>
+<li>Inspector 실행 로그(<code>inspector.log</code>)에 접속 토큰이 그대로 찍혔습니다.</li>
+<li>없는 메서드를 호출하면 에이전트가 <code>MethodNotFoundError</code>(<code>code -32601</code>)로 규격대로 거절했습니다.</li>
+</ul></div></section>
+<section class="part t-blk" id="p3"><header class="phead"><span class="pnum">3</span><h2>분야별 검토 항목</h2></header><div class="pbody"><h3 id="s1">1. 버전과 규격 범위</h3>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>상황</th>
+<th>검토할 점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>상대 서비스의 A2A 버전이 다름</td>
+<td>사내 표준 버전을 고정하고, 요청 헤더 <code>A2A-Version</code>이 맞지 않을 때의 처리를 정합니다</td>
+</tr>
+<tr>
+<td>접속 방식(바인딩)이 여러 가지</td>
+<td>JSON-RPC, HTTP+JSON, gRPC 중 필수로 지원할 것을 정합니다. 전부 허용하면 테스트할 조합이 늘어납니다</td>
+</tr>
+<tr>
+<td>선택 기능 지원 여부가 서로 다름</td>
+<td>스트리밍, 푸시 알림, 확장(Extensions), 인증 후 받는 확장 카드를 필수와 선택으로 나눕니다</td>
+</tr>
+<tr>
+<td>규격이 아직 바뀌는 중</td>
+<td>규격이 바뀌면 누가 언제 따라갈지 정합니다. Inspector도 정식 출시 전 버전입니다</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s2">2. 에이전트 찾기와 신뢰</h3>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>상황</th>
+<th>검토할 점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>카드를 어디서 찾나</td>
+<td><code>/.well-known/agent-card.json</code> 공개 방식은 누구나 볼 수 있습니다. 사내 카탈로그(등록소)를 둘지, 외부 공개를 허용할지 정합니다</td>
+</tr>
+<tr>
+<td>카드 내용을 믿을 수 있나</td>
+<td>카드는 상대가 스스로 적은 설명입니다. 등록 승인 절차나 서명 검증으로 위조와 변조를 막습니다</td>
+</tr>
+<tr>
+<td>카드가 바뀜</td>
+<td>기능이나 주소가 바뀌었을 때 알림을 받을지, 버전을 관리할지 정합니다</td>
+</tr>
+<tr>
+<td>맡길 에이전트를 고르는 기준</td>
+<td>테스트의 Coordinator는 태그 단어가 몇 개 겹치는지만 셌습니다. 엉뚱한 곳으로 일이 가지 않게 허용 목록이나 직접 정한 라우팅 규칙을 씁니다</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s3">3. 인증과 권한</h3>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>상황</th>
+<th>검토할 점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>서비스끼리 서로 확인</td>
+<td>카드에 선언하는 인증 방식(Bearer, API key, OAuth2 등) 가운데 사내 표준을 정합니다. 사내 연동은 ADFS 기반 OAuth2·OIDC나 mTLS가 후보입니다</td>
+</tr>
+<tr>
+<td>사용자 권한을 넘길지</td>
+<td>에이전트가 사용자 대신 다른 에이전트를 부를 때 사용자 토큰을 넘길지 서비스 계정을 쓸지 정합니다. 여러 단계를 거쳐도 권한이 넓어지지 않아야 합니다</td>
+</tr>
+<tr>
+<td>일하는 도중 추가 인증 필요</td>
+<td>규격의 "인증 필요" 상태를 받았을 때 사용자에게 보여 줄 화면과 흐름을 정합니다</td>
+</tr>
+<tr>
+<td>키와 토큰 관리</td>
+<td>발급, 교체 주기, 폐기 절차를 정합니다. 키를 대화창이나 문서에 붙여 넣지 않도록 안내합니다</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s4">4. 데이터와 보안</h3>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>상황</th>
+<th>검토할 점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>외부 LLM으로 데이터가 넘어감</td>
+<td>상대 에이전트가 뒤에서 어떤 외부 모델을 쓰는지 확인하고, 데이터 등급별로 넘겨도 되는 범위를 정합니다</td>
+</tr>
+<tr>
+<td>개인정보, 사내 기밀</td>
+<td>보내기 전 가리기(마스킹), 보관 기간, 상대가 데이터를 학습에 쓰지 않는다는 약정을 정합니다</td>
+</tr>
+<tr>
+<td>다른 에이전트의 답 안에 지시문이 숨어 있음</td>
+<td>받은 답을 그대로 우리 LLM에 넣으면 프롬프트 주입 공격이 됩니다. 받은 내용은 데이터로만 다루고 실행 권한과 분리합니다</td>
+</tr>
+<tr>
+<td>푸시 알림 주소를 악용</td>
+<td>상대가 웹훅 주소로 사내 내부 주소를 적으면 서버 요청 위조(SSRF)가 됩니다. 허용 도메인과 서명 검증을 둡니다</td>
+</tr>
+<tr>
+<td>첨부 파일</td>
+<td>크기 제한, 형식 제한, 악성코드 검사를 정합니다</td>
+</tr>
+<tr>
+<td>보안 점검</td>
+<td>에이전트 엔드포인트를 AppScan 같은 정기 점검 대상에 넣고, 보안 검토 절차에 A2A 항목을 추가합니다</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s5">5. 네트워크와 인프라</h3>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>상황</th>
+<th>검토할 점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>사내와 외부 사이</td>
+<td>방화벽 정책, DMZ 배치, 프록시 경유 여부를 인프라팀과 정합니다</td>
+</tr>
+<tr>
+<td>스트리밍이 끊기거나 몰려서 옴</td>
+<td>스트리밍은 SSE를 씁니다. 중간 프록시나 로드밸런서가 응답을 모아 두면 한꺼번에 도착하니 버퍼링과 타임아웃 설정을 확인합니다</td>
+</tr>
+<tr>
+<td>서버를 여러 대 띄움</td>
+<td>테스트는 작업을 메모리에 저장했습니다. 서버가 여러 대이거나 재시작되면 작업이 사라지므로 공용 저장소를 씁니다</td>
+</tr>
+<tr>
+<td>여러 조직이 한 에이전트를 같이 씀</td>
+<td>요청의 tenant 값으로 데이터를 나눌지 정합니다</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s6">6. 작업 흐름</h3>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>상황</th>
+<th>검토할 점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>바로 답하는 경우와 오래 걸리는 경우</td>
+<td>테스트에서 Echo는 Message로 바로 답했고 Coordinator는 Task를 만들어 답했습니다. 호출하는 쪽은 두 방식을 모두 처리해야 합니다</td>
+</tr>
+<tr>
+<td>몇 분 이상 걸림</td>
+<td>연결을 붙잡고 기다릴지(스트리밍), 나중에 다시 물어볼지, 푸시 알림을 받을지 정합니다</td>
+</tr>
+<tr>
+<td>중간에 사람 입력이 필요</td>
+<td>"입력 필요" 상태를 받았을 때 누가 어느 화면에서 답할지 정합니다</td>
+</tr>
+<tr>
+<td>사용자가 취소</td>
+<td>취소 요청과 상대의 취소 처리 결과를 다룹니다. 테스트 에이전트는 모두 취소를 지원하지 않습니다</td>
+</tr>
+<tr>
+<td>대화를 이어 감</td>
+<td>context ID를 누가 만들고 얼마 동안 보관할지 정합니다</td>
+</tr>
+<tr>
+<td>여러 단계로 위임</td>
+<td>A가 B를, B가 C를 부르면 전체 시간 제한과 비용이 함께 커지고 서로 부르기를 반복할 수 있습니다. 위임 깊이를 제한합니다</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s7">7. 오류와 장애</h3>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>상황</th>
+<th>검토할 점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>상대 에이전트가 꺼짐</td>
+<td>후보에서 빼고 다른 곳으로 넘길지, 실패로 끝낼지 정합니다. 테스트의 Coordinator는 꺼진 에이전트를 빼고 기본 에이전트로 넘겼습니다</td>
+</tr>
+<tr>
+<td>오류 코드 해석</td>
+<td><code>-32601</code>(없는 메서드) 같은 오류 코드를 사용자에게 보여 줄 문구와 연결합니다</td>
+</tr>
+<tr>
+<td>다시 시도</td>
+<td>재시도 횟수와 간격을 정하고, 메시지 ID로 같은 요청이 두 번 처리되지 않게 막습니다</td>
+</tr>
+<tr>
+<td>느려짐, 몰림</td>
+<td>호출 한도(rate limit), 시간 제한, 한쪽 장애가 다른 쪽으로 번지지 않게 하는 차단 장치를 둡니다</td>
+</tr>
+<tr>
+<td>상대가 거절</td>
+<td>"거절됨", "실패" 상태와 사유를 받았을 때의 처리를 정합니다</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s8">8. 운영</h3>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>상황</th>
+<th>검토할 점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>요청이 어디까지 갔는지 추적</td>
+<td>에이전트 여러 개를 거치는 요청을 하나로 이어 볼 추적 ID와 로그 형식을 맞춥니다</td>
+</tr>
+<tr>
+<td>감사 기록</td>
+<td>누가, 어떤 데이터를, 어느 에이전트에 넘겼는지 남깁니다</td>
+</tr>
+<tr>
+<td>로그에 비밀이 찍힘</td>
+<td>로그의 토큰과 개인정보를 가리고 보관 기간을 정합니다</td>
+</tr>
+<tr>
+<td>비용</td>
+<td>LLM을 쓰는 에이전트는 호출마다 비용이 듭니다. 서비스별 한도와 정산 방식을 정합니다</td>
+</tr>
+<tr>
+<td>성능 지표</td>
+<td>응답 시간, 실패율, 상태별 건수를 대시보드로 봅니다</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s9">9. 거버넌스와 계약</h3>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>상황</th>
+<th>검토할 점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>책임 소재</td>
+<td>에이전트마다 담당자, 장애 연락처, 서비스 수준(SLA)을 등록소에 적습니다</td>
+</tr>
+<tr>
+<td>외부 업체 에이전트</td>
+<td>데이터 처리 위탁 계약, 보안 서약, 사고가 났을 때의 책임 범위를 정합니다</td>
+</tr>
+<tr>
+<td>결과를 믿을 수 있나</td>
+<td>LLM 에이전트의 답이 틀렸을 때 누가 확인할지 정합니다. 결재, 메일 발송, 데이터 변경처럼 사람의 승인이 필요한 작업을 정해 둡니다</td>
+</tr>
+<tr>
+<td>등록과 폐기</td>
+<td>새 에이전트 등록 승인, 쓰지 않는 에이전트 폐기 절차를 만듭니다</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s10">10. 테스트와 검증</h3>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>상황</th>
+<th>검토할 점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>규격을 지키는지</td>
+<td>Inspector의 카드·메시지 검증 결과(No problems)를 등록 조건으로 씁니다</td>
+</tr>
+<tr>
+<td>연동 회귀 테스트</td>
+<td>테스트 가이드의 1~9단계, C-1~C-6처럼 입력과 기대 결과를 정해 자동 테스트로 만들고, 상대가 바뀔 때마다 다시 돌립니다</td>
+</tr>
+<tr>
+<td>오류 상황</td>
+<td>없는 메서드, 상대 꺼짐, 인증 실패, 시간 초과를 일부러 만들어 확인합니다</td>
+</tr>
+</tbody>
+</table></div></div></section>
+<section class="part t-blk" id="p4"><header class="phead"><span class="pnum">4</span><h2>테스트 코드를 운영에 쓰기 전 바꿀 곳</h2></header><div class="pbody"><p><code>a2a-test</code>의 코드는 프로토콜 확인용입니다. 운영 연동에 쓰려면 아래를 먼저 바꿔야 합니다.</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>위치</th>
+<th>지금 상태</th>
+<th>바꿀 내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>coordinator_agent.py:51-60</code></td>
+<td>요청마다 모든 작업 에이전트의 카드를 새로 조회</td>
+<td>카드 캐시와 등록소 사용</td>
+</tr>
+<tr>
+<td><code>coordinator_agent.py:63-76</code></td>
+<td>태그 단어가 겹치는 수로 에이전트 선택</td>
+<td>허용 목록과 직접 정한 라우팅 규칙</td>
+</tr>
+<tr>
+<td><code>coordinator_agent.py:127-128</code>, <code>echo_agent.py:24-25</code>, <code>calc_agent.py:64-65</code>, <code>claude_agent.py:61-62</code></td>
+<td>취소 미지원(<code>NotImplementedError</code>)</td>
+<td>취소 처리 구현</td>
+</tr>
+<tr>
+<td><code>coordinator_agent.py:152</code> 외 에이전트 파일</td>
+<td>작업을 메모리(<code>InMemoryTaskStore</code>)에 저장</td>
+<td>공용 저장소로 교체</td>
+</tr>
+<tr>
+<td>모든 에이전트 카드</td>
+<td>인증 선언 없음, <code>127.0.0.1</code> 고정 주소</td>
+<td>인증 방식 선언, 실제 주소와 TLS 적용</td>
+</tr>
+</tbody>
+</table></div></div></section>
+<section class="part t-soft" id="p5"><header class="phead"><span class="pnum">5</span><h2>다음 단계 제안</h2></header><div class="pbody"><div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>순서</th>
+<th>할 일</th>
+<th>함께할 곳</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>먼저 정할 세 가지(인증, 데이터 반출, 버전·필수 기능) 결정</td>
+<td>보안팀, 개발 담당</td>
+</tr>
+<tr>
+<td>2</td>
+<td>사내 서비스 하나를 골라 시범 연동. 위 표의 코드 변경을 반영한 에이전트로 진행</td>
+<td>대상 서비스 담당</td>
+</tr>
+<tr>
+<td>3</td>
+<td>시범 연동 결과로 4~10번 분야의 규칙 초안 작성</td>
+<td>보안팀, 인프라팀</td>
+</tr>
+<tr>
+<td>4</td>
+<td>등록 절차와 회귀 테스트를 갖춘 뒤 다른 서비스로 확대</td>
+<td>개발 담당</td>
+</tr>
+</tbody>
+</table></div>
+<p>이 문서는 테스트 결과와 A2A 규격에서 확인한 범위로 썼습니다. 서명된 카드 같은 세부 기능의 지원 범위는 채택 시점의 공식 규격 문서로 다시 확인해야 합니다.</p></div></section>
+<p class="foot">원본: A2A_연동표준_검토_v1.1_20261230.md. 카드 서명 같은 세부 기능은 채택 시점의 공식 규격 문서로 다시 확인해야 합니다.</p>
+</main>
+</div>
+
+<script>
+{
+  for (const b of document.querySelectorAll('.copy')) {
+    b.addEventListener('click', async () => {
+      const t = b.parentElement.querySelector('code').textContent;
+      try { await navigator.clipboard.writeText(t); b.textContent = '복사됨'; }
+      catch (e) { b.textContent = '복사 실패'; }
+      setTimeout(() => { b.textContent = '복사'; }, 1500);
+    });
+  }
+  const links = [...document.querySelectorAll('.toc li a')];
+  const map = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
+  const io = new IntersectionObserver(es => {
+    for (const e of es) if (e.isIntersecting) {
+      for (const a of links) a.classList.remove('on');
+      map.get(e.target.id)?.classList.add('on');
+    }
+  }, { rootMargin: '-80px 0px -70% 0px' });
+  for (const id of map.keys()) { const el = document.getElementById(id); if (el) io.observe(el); }
+}
+</script>
+</body>
+</html>
