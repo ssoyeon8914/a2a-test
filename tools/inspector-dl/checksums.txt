@@ -1,0 +1,6 @@
+31aa630228e9355713daf2b8709095826ce51ce33dc125d56df765adacdb15f4  a2a-inspector_1.0.0-alpha.2_darwin_amd64.tar.gz
+aed056c2d0d5e10ae9541fe775900ca505a462c91cf4c13fb90de004547769ec  a2a-inspector_1.0.0-alpha.2_darwin_arm64.tar.gz
+3d6bb13740ecb20aea34352290d60533ce003bbeff673e296deacaea8120e2ef  a2a-inspector_1.0.0-alpha.2_linux_amd64.tar.gz
+c0ff75b74eefbde9df70db7e883a2e7b337988e83426a4bee966fd2ad3fe30e3  a2a-inspector_1.0.0-alpha.2_linux_arm64.tar.gz
+c58b3f783dc8962eaf7b4f9c48efd5b1b418b2d7130b38f64e0ebcbe10dca512  a2a-inspector_1.0.0-alpha.2_windows_amd64.zip
+b82000eb170c09cb030bdd938a1b0b0bcb0834e5d1d9e629d9ab0a4e9ebe6e98  a2a-inspector_1.0.0-alpha.2_windows_arm64.zip

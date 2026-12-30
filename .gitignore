@@ -1,0 +1,15 @@
+# 가상환경·캐시
+.venv/
+__pycache__/
+
+# 실행 로그 (inspector.log에는 접속 토큰이 찍힘)
+*.log
+
+# 브라우저 자동화 기록
+.playwright-cli/
+
+# Inspector 실행 파일 (릴리스에서 받음, 대용량 바이너리)
+tools/inspector-dl/a2a-inspector
+tools/inspector-dl/*.tar.gz
+
+.DS_Store

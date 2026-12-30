@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A2A Inspector 화면 가이드 v1.1 (2026-12-29)</title>
+<style>
+  :root {
+    --fg: #1d2329; --sub: #5b6670; --line: #e3e7eb; --bg: #f6f7f9;
+    --accent: #0b62d6; --mark: #e8590c; --ok: #1f7a4d; --warn: #b54708;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+  body { margin: 0; font: 13px/1.6 -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color: var(--fg); background: var(--bg); }
+  code, kbd { font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; background: #eef1f4; border-radius: 3px; padding: 1px 4px; }
+  kbd { border: 1px solid #cfd5db; background: #fff; }
+  pre { font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: #1e242b; color: #e6edf3; padding: 10px 12px; border-radius: 6px; overflow-x: auto; margin: 8px 0; }
+  pre .c { color: #8b98a5; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0; background: #fff; }
+  th, td { border: 1px solid var(--line); padding: 5px 8px; text-align: left; vertical-align: top; }
+  th { background: #f0f3f6; font-weight: 600; white-space: nowrap; }
+  h1 { font-size: 18px; margin: 0 0 2px; }
+  h2 { font-size: 15px; margin: 0; }
+  h3 { font-size: 13px; margin: 14px 0 4px; }
+  p { margin: 6px 0; }
+
+  /* 레이아웃 */
+  .wrap { display: grid; grid-template-columns: 210px 1fr; min-height: 100vh; }
+  nav { position: sticky; top: 0; height: 100vh; overflow-y: auto; background: #fff; border-right: 1px solid var(--line); padding: 14px 10px; }
+  nav .brand { font-weight: 700; font-size: 13px; padding: 0 6px; }
+  nav .ver { color: var(--sub); font-size: 11px; padding: 0 6px 8px; }
+  nav .prog { margin: 0 6px 10px; height: 4px; background: #eef1f4; border-radius: 2px; overflow: hidden; }
+  nav .prog i { display: block; height: 100%; width: 0; background: var(--ok); transition: width .2s; }
+  nav .grp { color: var(--sub); font-size: 11px; font-weight: 600; margin: 10px 6px 2px; }
+  nav a { display: flex; align-items: center; gap: 6px; padding: 3px 6px; border-radius: 4px; color: var(--fg); text-decoration: none; font-size: 12px; }
+  nav a:hover { background: #f0f3f6; }
+  nav a.on { background: #e7f0fd; color: var(--accent); font-weight: 600; }
+  nav a .dot { width: 14px; height: 14px; border-radius: 50%; border: 1px solid #c4ccd4; flex: none; font-size: 9px; line-height: 12px; text-align: center; color: #fff; }
+  nav a.done .dot { background: var(--ok); border-color: var(--ok); }
+  nav a.done .dot::after { content: "✓"; }
+  nav .keys { color: var(--sub); font-size: 11px; margin: 14px 6px 0; }
+  main { padding: 18px 22px 60px; max-width: 1400px; }
+  header.top { margin-bottom: 14px; }
+  header.top p { color: var(--sub); margin: 4px 0 0; }
+
+  section.step { background: #fff; border: 1px solid var(--line); border-radius: 8px; margin: 0 0 14px; padding: 14px 16px; }
+  section.step > .head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .tag { font-size: 11px; font-weight: 700; color: #fff; background: var(--accent); border-radius: 4px; padding: 1px 7px; }
+  .tag.opt { background: #8a96a3; }
+  .head label { margin-left: auto; font-size: 12px; color: var(--sub); cursor: pointer; user-select: none; }
+  .cols { display: grid; grid-template-columns: minmax(300px, 380px) 1fr; gap: 16px; align-items: start; }
+  .cols.one { grid-template-columns: 1fr; }
+  @media (max-width: 1000px) { .cols { grid-template-columns: 1fr; } .wrap { grid-template-columns: 1fr; } nav { position: static; height: auto; } }
+
+  ol.todo { margin: 4px 0; padding: 0; list-style: none; }
+  ol.todo > li { position: relative; padding: 5px 6px 5px 30px; border-radius: 5px; }
+  ol.todo > li[data-n] { cursor: default; }
+  ol.todo > li[data-n]:hover { background: #fff4ec; }
+  ol.todo > li::before { content: attr(data-n) attr(data-k); position: absolute; left: 4px; top: 5px; width: 19px; height: 19px; border-radius: 50%; background: var(--mark); color: #fff; font-size: 11px; font-weight: 700; text-align: center; line-height: 19px; }
+  ol.todo > li:not([data-n])::before { background: #9aa5b1; }
+  .check { margin-top: 8px; border-left: 3px solid var(--ok); background: #f1f8f4; padding: 6px 10px; border-radius: 0 5px 5px 0; }
+  .check b { color: var(--ok); }
+  .note { margin-top: 8px; border-left: 3px solid var(--warn); background: #fff8f0; padding: 6px 10px; border-radius: 0 5px 5px 0; }
+
+  /* 화면 캡처 + 표시 상자 */
+  .shots { display: grid; gap: 10px; }
+  figure { margin: 0; }
+  .shot { position: relative; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; cursor: zoom-in; line-height: 0; }
+  .shot img { width: 100%; display: block; }
+  .hl { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: var(--h); border: 2px solid var(--mark); border-radius: 4px; box-shadow: 0 0 0 2000px rgba(0,0,0,0); transition: box-shadow .15s, background .15s; pointer-events: none; }
+  .hl::after { content: attr(data-n); position: absolute; left: -11px; top: -11px; width: 19px; height: 19px; border-radius: 50%; background: var(--mark); color: #fff; font: 700 11px/19px sans-serif; text-align: center; }
+  .hl.right::after { left: auto; right: -11px; }
+  .hl.on { background: rgba(232,89,12,.12); box-shadow: 0 0 0 2000px rgba(20,25,30,.35); }
+  figcaption { color: var(--sub); font-size: 11px; margin-top: 4px; }
+
+  /* 크게 보기 */
+  #zoom { position: fixed; inset: 0; background: rgba(15,18,22,.85); display: none; align-items: center; justify-content: center; z-index: 10; cursor: zoom-out; padding: 24px; }
+  #zoom.open { display: flex; }
+  #zoom .shot { width: min(1440px, 96vw); cursor: zoom-out; border: 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav id="nav">
+  <div class="brand">A2A Inspector 화면 가이드</div>
+  <div class="ver">v1.1 · 2026-12-29</div>
+  <div class="prog"><i id="progbar"></i></div>
+  <div class="grp">시작하기</div>
+  <a href="#s-run"><span class="dot"></span>0. 실행</a>
+  <a href="#s-layout"><span class="dot"></span>화면 구성</a>
+  <div class="grp">기본 테스트</div>
+  <a href="#s1"><span class="dot"></span>1. 카드 확인</a>
+  <a href="#s2"><span class="dot"></span>2. Coordinator에 보내기</a>
+  <a href="#s3"><span class="dot"></span>3. Echo 추가</a>
+  <a href="#s4"><span class="dot"></span>4. Echo에 보내기</a>
+  <a href="#s5"><span class="dot"></span>5. Stream 끄기</a>
+  <a href="#s6"><span class="dot"></span>6. 요청 고쳐 다시 보내기</a>
+  <a href="#s7"><span class="dot"></span>7. 카드 복사본 편집</a>
+  <div class="grp">에이전트 선택</div>
+  <a href="#sC"><span class="dot"></span>C. 맡길 곳 고르기</a>
+  <div class="grp">선택</div>
+  <a href="#s8"><span class="dot"></span>8. Claude 연결</a>
+  <a href="#s9"><span class="dot"></span>9. 오류 상황</a>
+  <div class="grp">참고</div>
+  <a href="#s-end"><span class="dot"></span>정리와 문제 해결</a>
+  <div class="keys"><kbd>←</kbd> <kbd>→</kbd> 이전·다음 단계<br>사진을 누르면 크게 봅니다.<br>왼쪽 순서에 마우스를 올리면 화면의 해당 위치가 강조됩니다.</div>
+</nav>
+
+<main>
+<header class="top">
+  <h1>A2A Inspector 화면 가이드</h1>
+  <p>v1.1 · 2026-12-29 · a2a-inspector 1.0.0-alpha.2 (macOS arm64) 기준</p>
+  <p>Inspector 화면을 옆에 띄워 두고 위에서부터 따라 하면 됩니다. 사진의 주황 번호는 왼쪽 순서 번호와 같습니다. 한 단계를 마치면 오른쪽 위 <b>완료</b>에 체크해 두세요. 체크 상태는 이 브라우저에 남습니다.</p>
+</header>
+
+<!-- 0. 실행 -->
+<section class="step" id="s-run">
+  <div class="head"><span class="tag">0</span><h2>에이전트 4개와 Inspector 켜기</h2><label><input type="checkbox"> 완료</label></div>
+  <div class="cols">
+    <div>
+      <p>Inspector는 에이전트에 접속만 합니다. 에이전트를 먼저 켜야 합니다. 터미널에서 아래 명령을 차례로 실행합니다.</p>
+      <ol class="todo">
+        <li data-k="1">Echo(9001), Claude(9002), Calc(9003), Coordinator(9000)를 켭니다. Claude는 API 키가 없어도 켜지고, 질문을 받으면 오류 문장으로 답합니다.</li>
+        <li data-k="2">Inspector를 켭니다. 터미널에 <code>http://127.0.0.1:8080/?token=...</code> 주소가 찍히고 브라우저가 열립니다.</li>
+        <li data-k="3">브라우저가 열리지 않으면 찍힌 주소를 그대로 복사해 엽니다. 토큰은 켤 때마다 바뀝니다.</li>
+      </ol>
+    </div>
+    <div>
+<pre>cd ~/Documents/Workspace/a2a-test
+.venv/bin/python echo_agent.py &amp;
+.venv/bin/python claude_agent.py &amp;   <span class="c"># 키가 없으면 오류 문장으로 답함</span>
+.venv/bin/python calc_agent.py &amp;
+.venv/bin/python coordinator_agent.py &amp;
+tools/inspector-dl/a2a-inspector -a localhost:9000</pre>
+      <table>
+        <tr><th>Inspector 옵션</th><th>용도</th></tr>
+        <tr><td><code>-a localhost:9000</code></td><td>켤 때 이 에이전트의 카드를 바로 엽니다</td></tr>
+        <tr><td><code>--port 8081</code></td><td>8080 포트가 이미 쓰이고 있을 때</td></tr>
+        <tr><td><code>--auth "Bearer &lt;토큰&gt;"</code></td><td>인증이 필요한 에이전트에 토큰을 보낼 때</td></tr>
+        <tr><td><code>--no-open</code></td><td>브라우저를 자동으로 열지 않을 때</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 화면 구성 -->
+<section class="step" id="s-layout">
+  <div class="head"><span class="tag">화면</span><h2>화면은 세 칸입니다</h2><label><input type="checkbox"> 완료</label></div>
+  <div class="cols">
+    <div>
+      <ol class="todo">
+        <li data-n="1"><b>왼쪽 Agents</b>: 에이전트 주소를 넣어 추가하고, 추가한 에이전트를 골라 씁니다. 목록은 브라우저가 기억합니다.</li>
+        <li data-n="2"><b>가운데 카드</b>: 고른 에이전트의 카드 내용과 검증 결과, 접속 방식, 인증 설정이 보입니다.</li>
+        <li data-n="3"><b>오른쪽 Details</b>: Chat, Tasks, Traffic, Validation 탭이 있습니다. 메시지는 여기서 보냅니다.</li>
+      </ol>
+      <p>상단 <b>Agents</b>, <b>Details</b> 버튼으로 양쪽 칸을 접거나 펼 수 있습니다.</p>
+    </div>
+    <div class="shots">
+      <figure><div class="shot">{{img:screenshots/step1_coord_card.png}}
+        <i class="hl" data-n="1" style="--x:.5%;--y:7%;--w:18.9%;--h:92%"></i>
+        <i class="hl" data-n="2" style="--x:20.3%;--y:7%;--w:49.6%;--h:92%"></i>
+        <i class="hl" data-n="3" style="--x:71%;--y:7%;--w:28.5%;--h:92%"></i>
+      </div><figcaption>step1_coord_card.png · Inspector를 처음 연 화면 (2026-12-28 다시 찍음)</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 1 -->
+<section class="step" id="s1">
+  <div class="head"><span class="tag">1</span><h2>Coordinator 카드 확인</h2><label><input type="checkbox"> 완료</label></div>
+  <div class="cols">
+    <div>
+      <ol class="todo">
+        <li data-n="1">가운데 제목 <b>Coordinator Agent</b> 아래 배지를 봅니다. <code>Card v1.0</code>과 <code>No problems</code>가 보이면 카드가 규격에 맞습니다.</li>
+        <li data-n="2"><b>Interface</b> 표에서 접속 방식이 <code>JSONRPC</code>, 주소가 <code>http://127.0.0.1:9000</code>인지 봅니다.</li>
+        <li data-n="3"><b>Connection</b>의 Auth는 <code>None</code>으로 둡니다. 이번 테스트 에이전트는 인증을 쓰지 않습니다.</li>
+      </ol>
+      <div class="check"><b>확인</b> · 배지에 <code>No problems</code>. 문제가 있으면 개수가 표시되고, 오른쪽 Validation 탭에 내용이 나옵니다.</div>
+    </div>
+    <div class="shots">
+      <figure><div class="shot">{{img:screenshots/step1_coord_card.png}}
+        <i class="hl right" data-n="1" style="--x:27.1%;--y:12.6%;--w:12.6%;--h:2.8%"></i>
+        <i class="hl" data-n="2" style="--x:22.8%;--y:37.2%;--w:44.8%;--h:4.4%"></i>
+        <i class="hl" data-n="3" style="--x:22.6%;--y:57.2%;--w:45%;--h:4.2%"></i>
+      </div><figcaption>step1_coord_card.png</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="step" id="s2">
+  <div class="head"><span class="tag">2</span><h2>Coordinator에 메시지 보내기</h2><label><input type="checkbox"> 완료</label></div>
+  <div class="cols">
+    <div>
+      <ol class="todo">
+        <li data-n="1">오른쪽 <b>Chat</b> 탭 아래 입력칸에 <code>안녕하세요</code>를 적습니다.</li>
+        <li data-n="2"><b>Send</b>를 누릅니다. Enter를 눌러도 됩니다. 줄을 바꾸려면 <kbd>Shift</kbd>+<kbd>Enter</kbd>를 누릅니다.</li>
+        <li data-n="3">응답이 위에서 아래로 쌓입니다. <code>working</code> 응답을 보면 Coordinator가 어느 에이전트에 일을 맡겼는지, 왜 골랐는지 알 수 있습니다.</li>
+        <li data-n="4">Artifact 칸에 Echo의 답이 담겨 옵니다.</li>
+        <li data-n="5">마지막 응답이 <code>completed</code>, 내용 <code>완료</code>이면 작업이 끝났습니다.</li>
+      </ol>
+      <table>
+        <tr><th>순서</th><th>화면 표시</th><th>뜻</th></tr>
+        <tr><td>1</td><td>Task · submitted</td><td>작업을 접수함</td></tr>
+        <tr><td>2</td><td>Status update · working</td><td><code>Echo Agent에 위임 중... (일치하는 태그 없음 → 기본 에이전트)</code></td></tr>
+        <tr><td>3</td><td>Artifact update</td><td><code>[Coordinator 정리] Echo Agent 응답 = ECHO: 안녕하세요</code></td></tr>
+        <tr><td>4</td><td>Status update · completed</td><td>작업 끝</td></tr>
+      </table>
+      <p>응답마다 붙은 <code>No problems</code>는 그 메시지가 규격에 맞는다는 표시입니다. <b>Raw JSON</b>을 펼치면 원문이, <b>Wire traffic</b>을 누르면 실제 요청과 응답이 보입니다.</p>
+    </div>
+    <div class="shots">
+      <figure><div class="shot">{{img:screenshots/step2_coord_chat.png}}
+        <i class="hl" data-n="1" style="--x:72%;--y:81.8%;--w:26.7%;--h:8.6%"></i>
+        <i class="hl right" data-n="2" style="--x:94.2%;--y:94%;--w:4.5%;--h:4%"></i>
+        <i class="hl" data-n="3" style="--x:72.6%;--y:29.4%;--w:25.8%;--h:3.4%"></i>
+        <i class="hl" data-n="4" style="--x:72.9%;--y:44.8%;--w:25.5%;--h:6%"></i>
+        <i class="hl right" data-n="5" style="--x:88.9%;--y:60%;--w:5.6%;--h:2.8%"></i>
+      </div><figcaption>step2_coord_chat.png · <code>안녕하세요</code>를 보낸 뒤 (2026-12-28 다시 찍음)</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="step" id="s3">
+  <div class="head"><span class="tag">3</span><h2>Echo 에이전트 추가</h2><label><input type="checkbox"> 완료</label></div>
+  <div class="cols">
+    <div>
+      <ol class="todo">
+        <li data-n="1">왼쪽 맨 위 <b>Agent card URL</b> 칸을 누르고 <code>localhost:9001</code>을 적습니다. 경로는 적지 않아도 됩니다. Inspector가 <code>/.well-known/agent-card.json</code>에서 카드를 찾습니다.</li>
+        <li data-n="2">회색이던 <b>Add</b> 버튼이 눌리는 상태로 바뀝니다. <b>Add</b>를 누릅니다.</li>
+        <li data-n="3">SAVED AGENTS 목록에 <code>Echo Agent</code>가 생깁니다.</li>
+        <li data-n="4">가운데 칸이 Echo Agent 카드로 바뀝니다.</li>
+      </ol>
+      <div class="check"><b>확인</b> · 목록의 Echo Agent 아래에 <code>v1.0 · No problems</code>.</div>
+    </div>
+    <div class="shots">
+      <figure><div class="shot">{{img:screenshots/step3_echo_added.png}}
+        <i class="hl" data-n="1" style="--x:1%;--y:14.8%;--w:13.2%;--h:4%"></i>
+        <i class="hl right" data-n="2" style="--x:14.5%;--y:14.8%;--w:4%;--h:4%"></i>
+        <i class="hl" data-n="3" style="--x:1%;--y:59.2%;--w:17.4%;--h:10.6%"></i>
+        <i class="hl" data-n="4" style="--x:21.4%;--y:8%;--w:18.4%;--h:7.4%"></i>
+      </div><figcaption>step3_echo_added.png</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="step" id="s4">
+  <div class="head"><span class="tag">4</span><h2>Echo에 메시지 보내기</h2><label><input type="checkbox"> 완료</label></div>
+  <div class="cols">
+    <div>
+      <ol class="todo">
+        <li data-n="1">SAVED AGENTS에서 <b>Echo Agent</b>를 누릅니다. 가운데 제목이 <code>Echo Agent</code>인지 봅니다.</li>
+        <li data-n="2">Chat 입력칸(<code>Message to the agent</code>)에 <code>echo test</code>를 적습니다.</li>
+        <li data-n="3"><b>Send</b>를 누릅니다.</li>
+        <li data-n="4">응답이 하나만 옵니다.</li>
+      </ol>
+      <div class="check"><b>확인</b> · <code>Agent · Message · No problems</code> 한 줄, 내용은 <code>ECHO: echo test</code>.</div>
+      <p>Coordinator와 달리 submitted, working 같은 상태가 없습니다. Echo는 작업(Task)을 만들지 않고 메시지 하나로 바로 답합니다. 2단계와 비교해 보면 두 응답 방식의 차이가 보입니다.</p>
+    </div>
+    <div class="shots">
+      <figure><div class="shot">{{img:screenshots/step4_echo_chat.png}}
+        <i class="hl" data-n="1" style="--x:1%;--y:59.2%;--w:17.4%;--h:10.6%"></i>
+        <i class="hl" data-n="2" style="--x:72%;--y:81.8%;--w:26.7%;--h:8.6%"></i>
+        <i class="hl right" data-n="3" style="--x:94.2%;--y:94%;--w:4.5%;--h:4%"></i>
+        <i class="hl" data-n="4" style="--x:72%;--y:27%;--w:26.7%;--h:14%"></i>
+      </div><figcaption>step4_echo_chat.png</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="step" id="s5">
+  <div class="head"><span class="tag">5</span><h2>Stream 끄고 보내기</h2><label><input type="checkbox"> 완료</label></div>
+  <div class="cols">
+    <div>
+      <ol class="todo">
+        <li data-n="1">SAVED AGENTS에서 <b>Coordinator Agent</b>를 누릅니다.</li>
+        <li data-k="2">비교할 대상을 만들기 위해 Stream이 켜진 상태로 <code>안녕하세요</code>를 먼저 보냅니다. 응답 4개가 차례로 쌓입니다.</li>
+        <li data-n="3">입력칸 아래 <b>Stream</b> 체크박스를 <b>한 번만</b> 눌러 체크를 풉니다. 두 번 누르면 다시 켜지니 체크 표시가 사라졌는지 봅니다.</li>
+        <li data-n="4"><code>stream off</code>를 적고 <b>Send</b>를 누릅니다. 응답이 한 덩어리로 옵니다.</li>
+      </ol>
+      <div class="check"><b>확인</b> · <code>Agent · Task · completed</code> 하나 안에 <code>완료</code>와 Artifact <code>[Coordinator 정리] Echo Agent 응답 = ECHO: stream off</code>가 같이 들어 있습니다. 내가 보낸 말 옆의 <code>stream</code> 표시도 없습니다.</div>
+      <p>Stream을 켜면 진행 상황을 단계마다 받고, 끄면 최종 결과만 한 번에 받습니다.</p>
+    </div>
+    <div class="shots">
+      <figure><div class="shot">{{img:screenshots/step5_stream_off.png}}
+        <i class="hl" data-n="1" style="--x:1%;--y:48.2%;--w:17.4%;--h:10.8%"></i>
+        <i class="hl" data-n="3" style="--x:72%;--y:94.2%;--w:5.4%;--h:3.4%"></i>
+        <i class="hl" data-n="4" style="--x:72%;--y:55.4%;--w:26.7%;--h:20.8%"></i>
+      </div><figcaption>step5_stream_off.png</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="step" id="s6">
+  <div class="head"><span class="tag">6</span><h2>요청을 고쳐 다시 보내기 (Traffic 탭)</h2><label><input type="checkbox"> 완료</label></div>
+  <div class="cols">
+    <div>
+      <p>Traffic 탭에는 Inspector와 에이전트가 실제로 주고받은 HTTP 원문이 쌓입니다. 일부러 틀린 요청을 보내 에이전트가 어떻게 거절하는지 봅니다.</p>
+      <ol class="todo">
+        <li data-n="1">오른쪽 위 <b>Traffic</b> 탭을 누릅니다. 맨 위가 가장 최근 요청입니다.</li>
+        <li data-n="2"><code>200 POST / … · 4 events</code> 줄을 누릅니다. 5단계에서 Stream을 켜고 보낸 요청입니다. 맨 위 줄(이벤트 수 없음)은 Stream을 끄고 보낸 요청입니다.</li>
+        <li data-n="3">펼쳐진 상세 화면에서 <b>Edit and resend</b>를 누릅니다. Method, URL, Headers, Body 편집칸이 나옵니다.</li>
+        <li data-n="4"><b>Body</b>에서 <code>"method": "SendStreamingMessage"</code>를 <code>"method": "WrongMethod"</code>로 고칩니다. 나머지는 그대로 둡니다.</li>
+        <li data-n="5">Body 아래 <b>Send</b>를 누릅니다. Close 옆에 있는 버튼입니다.</li>
+        <li data-n="6">편집칸 아래에 결과가 나옵니다.</li>
+      </ol>
+      <div class="check"><b>확인</b> · <code>Resent · Error · MethodNotFoundError</code>, <code>code -32601</code>, <code>Method not found</code>. 에이전트가 없는 메서드를 규격대로 거절했습니다.</div>
+      <p>다시 보낸 요청은 Chat 대화에 섞이지 않습니다. Chat 탭으로 돌아가 확인해 보세요.</p>
+    </div>
+    <div class="shots">
+      <figure><div class="shot">{{img:screenshots/step6a_traffic_detail.png}}
+        <i class="hl" data-n="1" style="--x:79.8%;--y:7.6%;--w:4.8%;--h:4%"></i>
+        <i class="hl" data-n="2" style="--x:72.2%;--y:21.6%;--w:26.4%;--h:4.2%"></i>
+        <i class="hl right" data-n="3" style="--x:89.3%;--y:26.1%;--w:8.6%;--h:3.6%"></i>
+      </div><figcaption>step6a_traffic_detail.png · 1~3번 위치</figcaption></figure>
+      <figure><div class="shot">{{img:screenshots/step6b_edit_resend.png}}
+        <i class="hl" data-n="3" style="--x:73%;--y:51%;--w:24.8%;--h:6.4%"></i>
+        <i class="hl" data-n="4" style="--x:74.8%;--y:92%;--w:17.4%;--h:2.4%"></i>
+      </div><figcaption>step6b_edit_resend.png · Edit and resend를 누른 뒤. 4번 줄을 고치기 전 상태입니다.</figcaption></figure>
+      <figure><div class="shot">{{img:screenshots/step6c_method_not_found.png}}
+        <i class="hl" data-n="5" style="--x:73%;--y:48.2%;--w:4.4%;--h:3.8%"></i>
+        <i class="hl" data-n="6" style="--x:73%;--y:53.2%;--w:24.8%;--h:24%"></i>
+      </div><figcaption>step6c_method_not_found.png · 5~6번 위치</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="step" id="s7">
+  <div class="head"><span class="tag">7</span><h2>카드 복사본 편집</h2><label><input type="checkbox"> 완료</label></div>
+  <div class="cols">
+    <div>
+      <p>카드에서 필수 항목을 지우면 Inspector가 어떻게 알려 주는지 봅니다. 복사본만 고치므로 실제 Coordinator 카드는 그대로입니다.</p>
+      <ol class="todo">
+        <li data-k="1">Coordinator Agent 제목 아래 <b>Edit a copy</b>를 누릅니다. (1단계 사진의 <code>Fetched from …</code> 바로 아래 버튼)</li>
+        <li data-n="2">카드 JSON 편집기가 열리고, SAVED AGENTS 맨 아래에 <code>Coordinator Agent · Card in the catalog</code>가 생깁니다. 이것이 복사본입니다.</li>
+        <li data-n="3">2번째 줄 <code>"name": "Coordinator Agent",</code>를 통째로 지웁니다. 줄을 누르고 <kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd>를 누르면 한 번에 지워집니다.</li>
+        <li data-n="4">배지가 <code>1 error</code>, <code>Unsaved changes</code>로 바뀝니다.</li>
+        <li data-n="5">1번째 줄 왼쪽에 생긴 빨간 점에 마우스를 올리면 오류 설명이 뜹니다.</li>
+      </ol>
+      <div class="check"><b>확인</b> · 설명 문구 <code>name: Required field "name" is missing.</code></div>
+      <h3>마무리</h3>
+      <ol class="todo">
+        <li data-n="6"><b>Discard changes</b>를 눌러 고친 내용을 버립니다.</li>
+        <li data-n="7"><b>Close editor</b>를 누릅니다.</li>
+        <li data-k="8">SAVED AGENTS의 <code>Card in the catalog</code> 오른쪽 <b>×</b>를 눌러 복사본을 지웁니다.</li>
+      </ol>
+      <div class="note">오른쪽 Validation 탭은 저장된 카드를 검사한 결과라서, 편집 중에 생긴 오류는 나오지 않습니다. 편집 중 오류는 빨간 점과 배지로 봅니다.</div>
+    </div>
+    <div class="shots">
+      <figure><div class="shot">{{img:screenshots/step7a_edit_copy.png}}
+        <i class="hl" data-n="2" style="--x:1%;--y:70%;--w:17.4%;--h:8.6%"></i>
+        <i class="hl" data-n="3" style="--x:25.4%;--y:28.8%;--w:43%;--h:2.5%"></i>
+      </div><figcaption>step7a_edit_copy.png · 편집기를 연 직후</figcaption></figure>
+      <figure><div class="shot">{{img:screenshots/step7c_error_tooltip.png}}
+        <i class="hl right" data-n="4" style="--x:27.4%;--y:12.7%;--w:13%;--h:2.7%"></i>
+        <i class="hl" data-n="5" style="--x:24.2%;--y:27.8%;--w:18.8%;--h:7.9%"></i>
+        <i class="hl" data-n="6" style="--x:26.1%;--y:20.5%;--w:8.8%;--h:3.8%"></i>
+        <i class="hl right" data-n="7" style="--x:61.8%;--y:20.5%;--w:7%;--h:3.8%"></i>
+      </div><figcaption>step7c_error_tooltip.png · name 줄을 지운 뒤</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- C -->
+<section class="step" id="sC">
+  <div class="head"><span class="tag">C</span><h2>Coordinator가 맡길 에이전트를 고르는지 보기</h2><label><input type="checkbox"> 완료</label></div>
+  <div class="cols">
+    <div>
+      <p>Coordinator는 요청이 올 때마다 Echo, Claude, Calc의 카드를 읽습니다. 카드의 스킬 태그가 요청 문장에 가장 많이 들어 있는 에이전트에 일을 넘기고, 맞는 태그가 없으면 Echo에 넘깁니다. 고른 이유는 working 메시지 괄호 안에 나옵니다.</p>
+      <ol class="todo">
+        <li data-n="1">(선택) Agent card URL에 <code>localhost:9003</code>을 넣고 Add를 눌러 Calc 카드를 추가합니다. <code>v1.0 · No problems</code>가 보이면 정상입니다.</li>
+        <li data-n="2">SAVED AGENTS에서 <b>Coordinator Agent</b>를 누릅니다.</li>
+        <li data-n="3">아래 표의 문장을 Chat 입력칸에 하나씩 보냅니다.</li>
+        <li data-n="4">working 메시지와 Artifact 결과가 표와 같은지 봅니다.</li>
+      </ol>
+      <table>
+        <tr><th>에이전트</th><th>카드의 스킬 태그</th></tr>
+        <tr><td>Echo (기본)</td><td><code>echo</code> <code>따라</code> <code>반복</code> <code>그대로</code></td></tr>
+        <tr><td>Claude</td><td><code>claude</code> <code>설명</code> <code>질문</code> <code>요약</code> <code>알려</code></td></tr>
+        <tr><td>Calc</td><td><code>계산</code> <code>calc</code> <code>더하기</code> <code>빼기</code> <code>곱하기</code> <code>나누기</code> <code>+</code> <code>*</code> <code>/</code> <code>×</code> <code>÷</code></td></tr>
+      </table>
+    </div>
+    <div class="shots">
+      <figure><div class="shot">{{img:screenshots/stepC_routing_calc.png}}
+        <i class="hl" data-n="1" style="--x:1%;--y:59.2%;--w:17.4%;--h:10.6%"></i>
+        <i class="hl" data-n="2" style="--x:1%;--y:48.2%;--w:17.4%;--h:10.8%"></i>
+        <i class="hl" data-n="3" style="--x:72%;--y:81.8%;--w:26.7%;--h:8.6%"></i>
+        <i class="hl" data-n="4" style="--x:72.6%;--y:29.4%;--w:25.8%;--h:3.4%"></i>
+        <i class="hl" data-n="4" style="--x:72.9%;--y:44.8%;--w:25.5%;--h:6%"></i>
+      </div><figcaption>stepC_routing_calc.png · <code>계산 (3+4)*5</code>를 보내 Calc가 <code>35</code>로 답한 화면 (2026-12-29 다시 찍음)</figcaption></figure>
+    </div>
+  </div>
+  <table>
+    <tr><th>단계</th><th>보낼 문장</th><th>working 메시지</th><th>Artifact 결과</th></tr>
+    <tr><td>C-1</td><td><code>계산 12*7+3</code></td><td>Calc Agent에 위임 중... (태그 일치: *, +, 계산)</td><td>Calc Agent 응답 = 12*7+3 = 87</td></tr>
+    <tr><td>C-2</td><td><code>(100-25)/5</code></td><td>Calc Agent에 위임 중... (태그 일치: /)</td><td>Calc Agent 응답 = (100-25)/5 = 15</td></tr>
+    <tr><td>C-3</td><td><code>10/0</code></td><td>Calc Agent에 위임 중... (태그 일치: /)</td><td>Calc Agent 응답 = 10/0 → 0으로 나눌 수 없습니다.</td></tr>
+    <tr><td>C-4</td><td><code>따라해봐 안녕하세요</code></td><td>Echo Agent에 위임 중... (태그 일치: 따라)</td><td>Echo Agent 응답 = ECHO: 따라해봐 안녕하세요</td></tr>
+    <tr><td>C-5</td><td><code>A2A를 설명해줘</code></td><td>Claude Agent에 위임 중... (태그 일치: 설명)</td><td>키가 없으면 <code>[오류] Claude 인증 정보가 없습니다...</code>, 있으면 Claude의 답</td></tr>
+    <tr><td>C-6</td><td><code>오늘 기분 어때?</code></td><td>Echo Agent에 위임 중... (일치하는 태그 없음 → 기본 에이전트)</td><td>Echo Agent 응답 = ECHO: 오늘 기분 어때?</td></tr>
+  </table>
+</section>
+
+<!-- 8 -->
+<section class="step" id="s8">
+  <div class="head"><span class="tag opt">8</span><h2>Claude 연결 (API 키가 있을 때)</h2><label><input type="checkbox"> 완료</label></div>
+  <div class="cols one">
+    <ol class="todo">
+      <li data-k="1">터미널에서 Claude 에이전트만 끄고, 키를 넣어 다시 켭니다. 키는 채팅이나 문서에 붙여 넣지 말고 본인 터미널에서만 설정합니다.
+<pre>pkill -f claude_agent.py
+export ANTHROPIC_API_KEY=&lt;본인 키&gt;
+.venv/bin/python claude_agent.py &amp;</pre></li>
+      <li data-k="2">Coordinator는 다시 켜지 않아도 됩니다. 요청마다 카드를 새로 읽기 때문입니다.</li>
+      <li data-k="3">Inspector에서 Coordinator를 고르고 <code>A2A 프로토콜을 한 문장으로 설명해줘</code>를 보냅니다.</li>
+    </ol>
+    <div class="check"><b>확인</b> · working에 <code>Claude Agent에 위임 중... (태그 일치: 설명)</code>, Artifact에 <code>[Coordinator 정리] Claude Agent 응답 = …</code> 형태로 Claude의 한국어 답.</div>
+    <div class="note">이 단계는 API 키가 없어 아직 직접 확인하지 못했습니다.</div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="step" id="s9">
+  <div class="head"><span class="tag opt">9</span><h2>오류 상황</h2><label><input type="checkbox"> 완료</label></div>
+  <div class="cols one">
+    <table>
+      <tr><th>단계</th><th>할 일</th><th>나와야 하는 결과</th></tr>
+      <tr><td>9-1</td><td>키 없이 <code>claude_agent.py</code>를 켜고 8단계와 같은 문장을 보냄</td><td><code>[오류] Claude 인증 정보가 없습니다...</code>로 답하고 completed</td></tr>
+      <tr><td>9-2</td><td><code>pkill -f claude_agent.py</code> 후 같은 문장을 보냄</td><td>Claude 카드를 못 읽어 후보에서 빠짐. <code>Echo Agent에 위임 중... (일치하는 태그 없음 → 기본 에이전트)</code> 후 Echo가 답함</td></tr>
+      <tr><td>9-3</td><td><code>pkill -f echo_agent.py; pkill -f calc_agent.py</code> 후 아무 문장이나 보냄 (Claude도 꺼진 상태)</td><td>working 없이 <code>failed</code>와 <code>사용할 수 있는 작업 에이전트가 없습니다: ...</code></td></tr>
+    </table>
+    <p>테스트가 끝나면 0단계 명령으로 에이전트를 다시 켜 둡니다.</p>
+  </div>
+</section>
+
+<!-- 정리 -->
+<section class="step" id="s-end">
+  <div class="head"><span class="tag opt">참고</span><h2>끄기, 막혔을 때, 주의할 점</h2><label><input type="checkbox"> 완료</label></div>
+  <div class="cols one">
+    <h3>모두 끄기</h3>
+<pre>pkill -f "_agent.py"; pkill -f a2a-inspector</pre>
+    <h3>막혔을 때</h3>
+    <table>
+      <tr><th>증상</th><th>확인할 것</th></tr>
+      <tr><td>카드가 <code>Fetching card…</code>에서 멈춤</td><td><code>curl localhost:9000/.well-known/agent-card.json</code>으로 에이전트가 켜져 있는지 보고, 페이지를 새로고침합니다</td></tr>
+      <tr><td>브라우저에서 접속이 거부됨</td><td>토큰이 붙은 주소로 처음 열어야 합니다. Inspector를 다시 켰다면 새로 찍힌 주소를 씁니다</td></tr>
+      <tr><td>Inspector가 켜지자마자 꺼짐</td><td>8080 포트를 다른 프로그램이 쓰고 있을 수 있습니다. <code>lsof -i :8080</code>으로 보고, 기존 Inspector를 끄거나 <code>--port</code>로 포트를 바꿉니다</td></tr>
+      <tr><td>메시지를 보내면 오류</td><td>Traffic 탭의 응답 원문과 <code>coord.log</code>, <code>echo.log</code> 같은 로그를 같이 봅니다</td></tr>
+      <tr><td>Stream 체크가 안 풀림</td><td>두 번 누르면 다시 켜집니다. 한 번 누르고 체크 표시가 사라졌는지 봅니다</td></tr>
+    </table>
+    <h3>주의할 점</h3>
+    <table>
+      <tr><th>항목</th><th>내용</th></tr>
+      <tr><td>Host agent</td><td>Gemini가 에이전트들에게 일을 나눠 주는 기능입니다. 켜면 보낸 메시지, 에이전트 응답, 카드 내용이 Gemini로 넘어갑니다. 사내 데이터로 테스트할 때는 쓰지 않습니다</td></tr>
+      <tr><td>접속 주소</td><td>Inspector는 127.0.0.1에서만 열립니다. <code>--host</code>를 바꾸면 다른 PC에서도 들어올 수 있으니 사내망에서는 그대로 둡니다</td></tr>
+      <tr><td>버전</td><td>1.0.0-alpha.2는 정식 출시 전 버전입니다. 다음 버전에서는 화면과 옵션이 달라질 수 있습니다</td></tr>
+    </table>
+    <p style="color:var(--sub)">1~7단계는 2026-12-28 Inspector 화면에서 직접 따라 하며 확인했습니다. C와 9단계는 같은 날 <code>client.py</code>로 확인했고, 그중 <code>계산 (3+4)*5</code>는 Inspector 화면에서도 확인했습니다. 글로 된 전체 설명은 <code>A2A_Inspector_사용가이드_v1.4_20261229.md</code>에 있습니다.</p>
+  </div>
+</section>
+</main>
+</div>
+
+<div id="zoom"></div>
+
+<script>
+(() => {
+  const KEY = 'a2a-inspector-guide-v1';
+  const sections = [...document.querySelectorAll('section.step')];
+  const links = [...document.querySelectorAll('#nav a')];
+  const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+
+  // 완료 체크
+  const refresh = () => {
+    let done = 0;
+    sections.forEach(s => {
+      const on = s.querySelector('.head input').checked;
+      document.querySelector(`#nav a[href="#${s.id}"]`).classList.toggle('done', on);
+      if (on) done++;
+    });
+    document.getElementById('progbar').style.width = (done / sections.length * 100) + '%';
+  };
+  sections.forEach(s => {
+    const box = s.querySelector('.head input');
+    box.checked = !!saved[s.id];
+    box.addEventListener('change', () => { saved[s.id] = box.checked; localStorage.setItem(KEY, JSON.stringify(saved)); refresh(); });
+  });
+  refresh();
+
+  // 순서에 마우스를 올리면 사진의 같은 번호 강조
+  document.querySelectorAll('ol.todo > li[data-n]').forEach(li => {
+    const sec = li.closest('section');
+    const boxes = () => sec.querySelectorAll(`.hl[data-n="${li.dataset.n}"]`);
+    li.addEventListener('mouseenter', () => boxes().forEach(b => b.classList.add('on')));
+    li.addEventListener('mouseleave', () => boxes().forEach(b => b.classList.remove('on')));
+  });
+
+  // 지금 보는 단계 표시
+  let current = 0;
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => {
+      if (!e.isIntersecting) return;
+      current = sections.indexOf(e.target);
+      links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  sections.forEach(s => io.observe(s));
+
+  // 키보드 이동
+  const zoom = document.getElementById('zoom');
+  document.addEventListener('keydown', e => {
+    if (e.target.matches('input, textarea')) return;
+    if (e.key === 'Escape') zoom.classList.remove('open');
+    if (zoom.classList.contains('open')) return;
+    const go = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (!go) return;
+    const next = sections[Math.max(0, Math.min(sections.length - 1, current + go))];
+    next.scrollIntoView();
+    e.preventDefault();
+  });
+
+  // 사진 크게 보기 (표시 상자 포함)
+  document.querySelectorAll('main .shot').forEach(shot => {
+    shot.addEventListener('click', () => {
+      zoom.innerHTML = '';
+      zoom.appendChild(shot.cloneNode(true));
+      zoom.classList.add('open');
+    });
+  });
+  zoom.addEventListener('click', () => zoom.classList.remove('open'));
+})();
+</script>
+</body>
+</html>
