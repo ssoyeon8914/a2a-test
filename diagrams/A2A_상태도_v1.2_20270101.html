@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>A2A 상태도 v1.1 (2027-01-01)</title>
+  <title>A2A 상태도 v1.2 (2027-01-01)</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
@@ -36,13 +36,29 @@
     .explain pre { font-family: var(--font-mono); font-size: 11.5px; background: #1a2744; color: #e6ecf5; padding: 10px 12px; border-radius: 6px; overflow-x: auto; margin-bottom: 0.6rem; line-height: 1.5; }
     .explain ul { padding-left: 1.2rem; margin-bottom: 0.6rem; } .explain li { margin-bottom: 0.2rem; }
     @media (max-width: 600px) { .explain td:first-child { white-space: normal; } }
+
+    .swipe-hint { display: none; font-size: 12px; color: var(--color-muted); margin-bottom: 0.4rem; }
+    .scroll-more .swipe-hint, .frame.scroll-more .swipe-hint { display: block; }
+    .diagram-container.more-r { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent); }
+    .diagram-container.more-l { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 48px), transparent); }
+    .diagram-container.more-l.more-r { -webkit-mask-image: linear-gradient(to right, transparent, #000 48px, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(to right, transparent, #000 48px, #000 calc(100% - 48px), transparent); }
+    @media (max-width: 600px) {
+      .explain table, .explain tbody, .explain tr, .explain td { display: block; width: 100%; }
+      .explain tr.hd { display: none; }
+      .explain tr { border-bottom: 1px solid #d5deeb; padding: 6px 0; }
+      .explain td { border: 0; padding: 2px 0 2px 6.5em; position: relative; white-space: normal !important; }
+      .explain td::before { content: attr(data-l); position: absolute; left: 0; width: 6em; color: var(--color-muted); font-weight: 500; }
+      .explain td:first-child { font-weight: 600; }
+      .explain td code { overflow-wrap: anywhere; }
+    }
   </style>
 </head>
 <body>
   <div class="frame">
-    <p class="eyebrow">STATE MACHINE · A2A 테스트 · v1.1 · 2027-01-01</p>
+    <p class="eyebrow">STATE MACHINE · A2A 테스트 · v1.2 · 2027-01-01</p>
     <h1>Coordinator Task 상태 변화</h1>
     <p class="note">Coordinator가 만든 Task의 상태 변화입니다. 숫자는 <code>coordinator_agent.py</code>의 줄 번호입니다. 카드를 한 장도 못 읽으면 working을 거치지 않고 바로 failed가 됩니다.</p>
+    <p class="swipe-hint">← 그림이 화면보다 넓습니다. 옆으로 밀어서 보세요 →</p>
     <div class="diagram-container">
       <svg viewBox="0 0 1000 484" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="a2a-state-title a2a-state-desc">
         <title id="a2a-state-title">Coordinator Task 상태 변화</title>
@@ -112,17 +128,17 @@
       <p>Coordinator가 만든 Task는 접수(submitted)로 시작해 처리 중(working)을 거쳐 완료(completed)로 끝납니다. 일을 맡길 곳이 하나도 없거나 맡긴 곳이 오류를 내면 실패(failed)로 끝납니다. client.py 화면에 찍히는 <code>TASK_STATE_…</code>가 바로 이 상태입니다.</p>
       <h2>상태별 뜻</h2>
       <table>
-        <tr><th>상태</th><th>뜻</th><th>이 테스트에서 언제</th></tr>
-        <tr><td>submitted</td><td>요청을 받아 번호표를 만든 상태</td><td>요청이 들어오자마자. client.py 첫 줄 <code>task TASK_STATE_SUBMITTED</code></td></tr>
-        <tr><td>working</td><td>일을 처리하는 중</td><td>카드를 1장 이상 읽고 맡길 곳을 고른 뒤. 고른 이유가 함께 옴</td></tr>
-        <tr><td>completed</td><td>결과물을 내고 끝남</td><td>작업 에이전트의 답을 Artifact로 묶은 뒤</td></tr>
-        <tr><td>failed</td><td>일을 끝내지 못하고 멈춤</td><td>아래 두 경우</td></tr>
+        <tr class="hd"><th>상태</th><th>뜻</th><th>이 테스트에서 언제</th></tr>
+        <tr><td data-l="상태">submitted</td><td data-l="뜻">요청을 받아 번호표를 만든 상태</td><td data-l="이 테스트에서 언제">요청이 들어오자마자. client.py 첫 줄 <code>task TASK_STATE_SUBMITTED</code></td></tr>
+        <tr><td data-l="상태">working</td><td data-l="뜻">일을 처리하는 중</td><td data-l="이 테스트에서 언제">카드를 1장 이상 읽고 맡길 곳을 고른 뒤. 고른 이유가 함께 옴</td></tr>
+        <tr><td data-l="상태">completed</td><td data-l="뜻">결과물을 내고 끝남</td><td data-l="이 테스트에서 언제">작업 에이전트의 답을 Artifact로 묶은 뒤</td></tr>
+        <tr><td data-l="상태">failed</td><td data-l="뜻">일을 끝내지 못하고 멈춤</td><td data-l="이 테스트에서 언제">아래 두 경우</td></tr>
       </table>
       <h2>실패로 가는 두 길</h2>
       <table>
-        <tr><th>경우</th><th>흐름</th><th>받는 메시지</th></tr>
-        <tr><td>작업 에이전트가 모두 꺼짐</td><td>카드를 한 장도 못 읽어 working을 건너뛰고 바로 failed (<code>:98-104</code>)</td><td>"사용할 수 있는 작업 에이전트가 없습니다: …"</td></tr>
-        <tr><td>고른 곳이 오류를 냄</td><td>working까지 갔다가 호출 중 오류가 나 failed (<code>:113-120</code>). 그림에서 점선</td><td>"○○ Agent 호출 실패: …"</td></tr>
+        <tr class="hd"><th>경우</th><th>흐름</th><th>받는 메시지</th></tr>
+        <tr><td data-l="경우">작업 에이전트가 모두 꺼짐</td><td data-l="흐름">카드를 한 장도 못 읽어 working을 건너뛰고 바로 failed (<code>:98-104</code>)</td><td data-l="받는 메시지">"사용할 수 있는 작업 에이전트가 없습니다: …"</td></tr>
+        <tr><td data-l="경우">고른 곳이 오류를 냄</td><td data-l="흐름">working까지 갔다가 호출 중 오류가 나 failed (<code>:113-120</code>). 그림에서 점선</td><td data-l="받는 메시지">"○○ Agent 호출 실패: …"</td></tr>
       </table>
       <p>첫 번째 경우는 직접 만들어 볼 수 있습니다. Coordinator만 켜 두고 작업 에이전트를 모두 끈 뒤 보내면 이렇게 나옵니다(2027-01-01 실행 결과).</p>
       <pre>$ .venv/bin/python client.py "계산 1+1"
@@ -132,14 +148,29 @@
       <h2>이 테스트에서 쓰지 않는 상태</h2>
       <p>A2A 1.0에는 상태가 네 개 더 있습니다. 상태는 두 종류로 나뉩니다. <strong>끝 상태</strong>(completed, failed, canceled, rejected)가 되면 그 Task는 더 바뀌지 않습니다. <strong>멈춤 상태</strong>(input-required, auth-required)는 일이 잠시 멈춘 것이라, 부르는 쪽이 같은 Task로 답을 보내면 이어서 진행합니다. 실제 서비스를 연동할 때는 이 상태들도 처리해야 합니다.</p>
       <table>
-        <tr><th>상태</th><th>구분</th><th>뜻</th></tr>
-        <tr><td>input-required</td><td>멈춤</td><td>일하다가 사람에게 추가 입력이 필요함</td></tr>
-        <tr><td>auth-required</td><td>멈춤</td><td>일하다가 추가 인증이 필요함</td></tr>
-        <tr><td>canceled</td><td>끝</td><td>요청한 쪽이 취소함. 이 테스트의 에이전트는 취소를 지원하지 않음</td></tr>
-        <tr><td>rejected</td><td>끝</td><td>받는 쪽이 일을 거절함</td></tr>
+        <tr class="hd"><th>상태</th><th>구분</th><th>뜻</th></tr>
+        <tr><td data-l="상태">input-required</td><td data-l="구분">멈춤</td><td data-l="뜻">일하다가 사람에게 추가 입력이 필요함</td></tr>
+        <tr><td data-l="상태">auth-required</td><td data-l="구분">멈춤</td><td data-l="뜻">일하다가 추가 인증이 필요함</td></tr>
+        <tr><td data-l="상태">canceled</td><td data-l="구분">끝</td><td data-l="뜻">요청한 쪽이 취소함. 이 테스트의 에이전트는 취소를 지원하지 않음</td></tr>
+        <tr><td data-l="상태">rejected</td><td data-l="구분">끝</td><td data-l="뜻">받는 쪽이 일을 거절함</td></tr>
       </table>
 
     </section>
   </div>
+
+  <script>
+  (() => {
+    const box = document.querySelector('.diagram-container'), frame = document.querySelector('.frame');
+    const edge = () => {
+      const x = box.scrollLeft, max = box.scrollWidth - box.clientWidth;
+      frame.classList.toggle('scroll-more', max > 2);
+      box.classList.toggle('more-l', x > 2);
+      box.classList.toggle('more-r', x < max - 2);
+    };
+    box.addEventListener('scroll', edge, { passive: true });
+    addEventListener('resize', edge);
+    edge();
+  })();
+  </script>
 </body>
 </html>

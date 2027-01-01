@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>A2A 구조도 v1.1 (2027-01-01)</title>
+  <title>A2A 구조도 v1.2 (2027-01-01)</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
@@ -36,13 +36,29 @@
     .explain pre { font-family: var(--font-mono); font-size: 11.5px; background: #1a2744; color: #e6ecf5; padding: 10px 12px; border-radius: 6px; overflow-x: auto; margin-bottom: 0.6rem; line-height: 1.5; }
     .explain ul { padding-left: 1.2rem; margin-bottom: 0.6rem; } .explain li { margin-bottom: 0.2rem; }
     @media (max-width: 600px) { .explain td:first-child { white-space: normal; } }
+
+    .swipe-hint { display: none; font-size: 12px; color: var(--color-muted); margin-bottom: 0.4rem; }
+    .scroll-more .swipe-hint, .frame.scroll-more .swipe-hint { display: block; }
+    .diagram-container.more-r { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent); }
+    .diagram-container.more-l { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 48px), transparent); }
+    .diagram-container.more-l.more-r { -webkit-mask-image: linear-gradient(to right, transparent, #000 48px, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(to right, transparent, #000 48px, #000 calc(100% - 48px), transparent); }
+    @media (max-width: 600px) {
+      .explain table, .explain tbody, .explain tr, .explain td { display: block; width: 100%; }
+      .explain tr.hd { display: none; }
+      .explain tr { border-bottom: 1px solid #d5deeb; padding: 6px 0; }
+      .explain td { border: 0; padding: 2px 0 2px 6.5em; position: relative; white-space: normal !important; }
+      .explain td::before { content: attr(data-l); position: absolute; left: 0; width: 6em; color: var(--color-muted); font-weight: 500; }
+      .explain td:first-child { font-weight: 600; }
+      .explain td code { overflow-wrap: anywhere; }
+    }
   </style>
 </head>
 <body>
   <div class="frame">
-    <p class="eyebrow">ARCHITECTURE · A2A 테스트 · v1.1 · 2027-01-01</p>
+    <p class="eyebrow">ARCHITECTURE · A2A 테스트 · v1.2 · 2027-01-01</p>
     <h1>에이전트 4개와 A2A Inspector 구성</h1>
     <p class="note">모든 에이전트는 <code>127.0.0.1</code>에서 돌고, 카드는 <code>/.well-known/agent-card.json</code>에서 읽습니다. Inspector는 Coordinator(9000)를 열지만 주소만 바꾸면 Echo 등 다른 카드도 열 수 있습니다.</p>
+    <p class="swipe-hint">← 그림이 화면보다 넓습니다. 옆으로 밀어서 보세요 →</p>
     <div class="diagram-container">
       <svg viewBox="0 0 1000 552" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="a2a-architecture-title a2a-architecture-desc">
         <title id="a2a-architecture-title">에이전트 4개와 A2A Inspector 구성</title>
@@ -127,13 +143,13 @@
       <p>부르는 쪽(client.py, Inspector)은 Coordinator 주소 하나만 압니다. 작업 에이전트 세 개는 서로를 모르고, Coordinator만 이들을 찾아 일을 나눠 줍니다. 화살표 하나에는 호출이 두 가지 들어 있습니다. 카드를 읽을 때는 일반 HTTP GET이고, 메시지를 보낼 때는 JSON-RPC입니다.</p>
       <h2>상자별 역할</h2>
       <table>
-        <tr><th>상자</th><th>역할</th><th>파일</th></tr>
-        <tr><td>client.py</td><td>사용자 역할. 문장 하나를 Coordinator에 보내고 진행 상황을 출력합니다.</td><td><code>client.py</code></td></tr>
-        <tr><td>A2A Inspector</td><td>브라우저에서 카드를 검사하고 채팅으로 메시지를 보내는 확인 도구. 실제 JSON 송수신은 Traffic 탭에서 봅니다.</td><td><code>tools/inspector-dl/</code></td></tr>
-        <tr><td>Coordinator</td><td>중계 에이전트. 요청을 받으면 작업 에이전트 카드를 읽고, 태그로 하나를 골라 넘기고, 답을 결과물로 묶습니다. 직접 계산하거나 답하지는 않습니다.</td><td><code>coordinator_agent.py</code></td></tr>
-        <tr><td>Echo</td><td>받은 문장 앞에 <code>ECHO:</code>를 붙여 돌려줍니다. 맞는 태그가 없을 때 일을 받는 기본 에이전트입니다.</td><td><code>echo_agent.py</code></td></tr>
-        <tr><td>Claude</td><td>질문을 Claude API에 보내 짧게 답합니다. API 키가 없으면 오류 문장으로 답합니다.</td><td><code>claude_agent.py</code></td></tr>
-        <tr><td>Calc</td><td>문장 속 사칙연산 식을 계산합니다. 키 없이 동작합니다.</td><td><code>calc_agent.py</code></td></tr>
+        <tr class="hd"><th>상자</th><th>역할</th><th>파일</th></tr>
+        <tr><td data-l="상자">client.py</td><td data-l="역할">사용자 역할. 문장 하나를 Coordinator에 보내고 진행 상황을 출력합니다.</td><td data-l="파일"><code>client.py</code></td></tr>
+        <tr><td data-l="상자">A2A Inspector</td><td data-l="역할">브라우저에서 카드를 검사하고 채팅으로 메시지를 보내는 확인 도구. 실제 JSON 송수신은 Traffic 탭에서 봅니다.</td><td data-l="파일"><code>tools/inspector-dl/</code></td></tr>
+        <tr><td data-l="상자">Coordinator</td><td data-l="역할">중계 에이전트. 요청을 받으면 작업 에이전트 카드를 읽고, 태그로 하나를 골라 넘기고, 답을 결과물로 묶습니다. 직접 계산하거나 답하지는 않습니다.</td><td data-l="파일"><code>coordinator_agent.py</code></td></tr>
+        <tr><td data-l="상자">Echo</td><td data-l="역할">받은 문장 앞에 <code>ECHO:</code>를 붙여 돌려줍니다. 맞는 태그가 없을 때 일을 받는 기본 에이전트입니다.</td><td data-l="파일"><code>echo_agent.py</code></td></tr>
+        <tr><td data-l="상자">Claude</td><td data-l="역할">질문을 Claude API에 보내 짧게 답합니다. API 키가 없으면 오류 문장으로 답합니다.</td><td data-l="파일"><code>claude_agent.py</code></td></tr>
+        <tr><td data-l="상자">Calc</td><td data-l="역할">문장 속 사칙연산 식을 계산합니다. 키 없이 동작합니다.</td><td data-l="파일"><code>calc_agent.py</code></td></tr>
       </table>
       <h2>읽는 법</h2>
       <ul>
@@ -146,14 +162,29 @@
       </ul>
       <h2>바꿔 보고 싶을 때</h2>
       <table>
-        <tr><th>하고 싶은 것</th><th>방법</th><th>다시 켤 것</th></tr>
-        <tr><td>태그 바꾸기</td><td>해당 에이전트 파일의 <code>AgentSkill(tags=[...])</code> 수정</td><td>그 에이전트만. Coordinator는 매번 카드를 새로 읽음</td></tr>
-        <tr><td>기본 에이전트 바꾸기</td><td><code>DEFAULT_WORKER_URL</code> 환경변수</td><td>Coordinator</td></tr>
-        <tr><td>에이전트 하나 더 붙이기</td><td>카드가 있는 새 에이전트를 만들고 주소를 <code>WORKER_URLS</code>에 추가</td><td>Coordinator (목록은 켤 때 한 번 읽음)</td></tr>
-        <tr><td>고르지 않고 한 곳에만 보내기</td><td><code>WORKER_URL</code> 환경변수</td><td>Coordinator</td></tr>
+        <tr class="hd"><th>하고 싶은 것</th><th>방법</th><th>다시 켤 것</th></tr>
+        <tr><td data-l="하고 싶은 것">태그 바꾸기</td><td data-l="방법">해당 에이전트 파일의 <code>AgentSkill(tags=[...])</code> 수정</td><td data-l="다시 켤 것">그 에이전트만. Coordinator는 매번 카드를 새로 읽음</td></tr>
+        <tr><td data-l="하고 싶은 것">기본 에이전트 바꾸기</td><td data-l="방법"><code>DEFAULT_WORKER_URL</code> 환경변수</td><td data-l="다시 켤 것">Coordinator</td></tr>
+        <tr><td data-l="하고 싶은 것">에이전트 하나 더 붙이기</td><td data-l="방법">카드가 있는 새 에이전트를 만들고 주소를 <code>WORKER_URLS</code>에 추가</td><td data-l="다시 켤 것">Coordinator (목록은 켤 때 한 번 읽음)</td></tr>
+        <tr><td data-l="하고 싶은 것">고르지 않고 한 곳에만 보내기</td><td data-l="방법"><code>WORKER_URL</code> 환경변수</td><td data-l="다시 켤 것">Coordinator</td></tr>
       </table>
 
     </section>
   </div>
+
+  <script>
+  (() => {
+    const box = document.querySelector('.diagram-container'), frame = document.querySelector('.frame');
+    const edge = () => {
+      const x = box.scrollLeft, max = box.scrollWidth - box.clientWidth;
+      frame.classList.toggle('scroll-more', max > 2);
+      box.classList.toggle('more-l', x > 2);
+      box.classList.toggle('more-r', x < max - 2);
+    };
+    box.addEventListener('scroll', edge, { passive: true });
+    addEventListener('resize', edge);
+    edge();
+  })();
+  </script>
 </body>
 </html>

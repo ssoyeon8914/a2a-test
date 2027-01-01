@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>A2A 순서도 v1.1 (2027-01-01)</title>
+  <title>A2A 순서도 v1.2 (2027-01-01)</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
@@ -36,13 +36,29 @@
     .explain pre { font-family: var(--font-mono); font-size: 11.5px; background: #1a2744; color: #e6ecf5; padding: 10px 12px; border-radius: 6px; overflow-x: auto; margin-bottom: 0.6rem; line-height: 1.5; }
     .explain ul { padding-left: 1.2rem; margin-bottom: 0.6rem; } .explain li { margin-bottom: 0.2rem; }
     @media (max-width: 600px) { .explain td:first-child { white-space: normal; } }
+
+    .swipe-hint { display: none; font-size: 12px; color: var(--color-muted); margin-bottom: 0.4rem; }
+    .scroll-more .swipe-hint, .frame.scroll-more .swipe-hint { display: block; }
+    .diagram-container.more-r { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent); }
+    .diagram-container.more-l { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 48px), transparent); }
+    .diagram-container.more-l.more-r { -webkit-mask-image: linear-gradient(to right, transparent, #000 48px, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(to right, transparent, #000 48px, #000 calc(100% - 48px), transparent); }
+    @media (max-width: 600px) {
+      .explain table, .explain tbody, .explain tr, .explain td { display: block; width: 100%; }
+      .explain tr.hd { display: none; }
+      .explain tr { border-bottom: 1px solid #d5deeb; padding: 6px 0; }
+      .explain td { border: 0; padding: 2px 0 2px 6.5em; position: relative; white-space: normal !important; }
+      .explain td::before { content: attr(data-l); position: absolute; left: 0; width: 6em; color: var(--color-muted); font-weight: 500; }
+      .explain td:first-child { font-weight: 600; }
+      .explain td code { overflow-wrap: anywhere; }
+    }
   </style>
 </head>
 <body>
   <div class="frame">
-    <p class="eyebrow">SEQUENCE · A2A 테스트 · v1.1 · 2027-01-01</p>
+    <p class="eyebrow">SEQUENCE · A2A 테스트 · v1.2 · 2027-01-01</p>
     <h1>계산 요청이 Calc까지 갔다 오는 순서</h1>
     <p class="note"><code>client.py "계산 12*7+3"</code> 한 번이 에이전트 사이를 오가는 순서입니다. 오른쪽 열은 각 단계의 코드 위치이며, 숫자만 적힌 것은 <code>coordinator_agent.py</code>의 줄 번호입니다.</p>
+    <p class="swipe-hint">← 그림이 화면보다 넓습니다. 옆으로 밀어서 보세요 →</p>
     <div class="diagram-container">
       <svg viewBox="0 0 1040 712" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="a2a-sequence-title a2a-sequence-desc">
         <title id="a2a-sequence-title">계산 요청이 Calc까지 갔다 오는 순서</title>
@@ -141,28 +157,28 @@
     <section class="explain">
       <h2>먼저 알아 둘 A2A 기본 개념</h2>
       <table>
-        <tr><th>개념</th><th>뜻</th><th>이 테스트에서</th></tr>
-        <tr><td>Agent Card</td><td>에이전트의 자기소개서. 이름, 주소, 지원하는 전송 방식, 스킬과 태그, 인증 방식을 JSON으로 적습니다. 정해진 주소(<code>/.well-known/agent-card.json</code>)에서 일반 HTTP GET으로 읽습니다.</td><td>카드 4장 모두 인증 방식이 비어 있습니다. 실제 연동에서는 채워야 합니다.</td></tr>
-        <tr><td>Message와 Part</td><td>Message는 한 번 주고받는 말입니다. 보낸 쪽 역할(user 또는 agent)과 내용 조각(Part) 묶음으로 되어 있고, Part에는 글, 파일, 주소, 데이터가 들어갑니다.</td><td>모두 글 Part 하나만 씁니다.</td></tr>
-        <tr><td>Task</td><td>진행이 필요한 일에 붙는 작업 번호표. 일이 진행되는 동안 상태가 바뀌고, 산출물과 대화 기록을 함께 가집니다. Message로 답할지 Task로 답할지는 받는 에이전트가 정합니다.</td><td>Coordinator만 Task를 만들고, 작업 에이전트 셋은 Message로 바로 답합니다.</td></tr>
-        <tr><td>context ID</td><td>한 대화에 속한 여러 메시지와 Task를 묶는 값. 대화를 이어 가려면 같은 값을 실어 보냅니다.</td><td>요청마다 새 값이 만들어져서, 앞 대화를 기억하지 않습니다.</td></tr>
-        <tr><td>Artifact</td><td>작업이 만든 산출물. 진행 소식(status)과 따로 전달됩니다. 한 Task에 여러 개가 있을 수 있고, 조각으로 나눠 보낼 수도 있습니다.</td><td>Coordinator가 답을 Artifact 하나로 묶습니다.</td></tr>
-        <tr><td>전송 방식</td><td>JSON-RPC, gRPC, HTTP+JSON 가운데 카드에 적힌 방식으로 부릅니다.</td><td>모두 JSON-RPC입니다.</td></tr>
-        <tr><td>결과 받는 방법</td><td>① 스트리밍: 연결을 열어 두고 소식을 차례로 받음(SSE) ② 다시 묻기: 나중에 Task 상태를 조회함(GetTask) ③ 푸시 알림: 끝나면 상대가 내 주소(웹훅)로 알려 줌</td><td>client.py는 스트리밍, Coordinator가 작업 에이전트를 부를 때는 답이 올 때까지 기다리는 일반 호출입니다. ②와 ③은 쓰지 않습니다.</td></tr>
+        <tr class="hd"><th>개념</th><th>뜻</th><th>이 테스트에서</th></tr>
+        <tr><td data-l="개념">Agent Card</td><td data-l="뜻">에이전트의 자기소개서. 이름, 주소, 지원하는 전송 방식, 스킬과 태그, 인증 방식을 JSON으로 적습니다. 정해진 주소(<code>/.well-known/agent-card.json</code>)에서 일반 HTTP GET으로 읽습니다.</td><td data-l="이 테스트에서">카드 4장 모두 인증 방식이 비어 있습니다. 실제 연동에서는 채워야 합니다.</td></tr>
+        <tr><td data-l="개념">Message와 Part</td><td data-l="뜻">Message는 한 번 주고받는 말입니다. 보낸 쪽 역할(user 또는 agent)과 내용 조각(Part) 묶음으로 되어 있고, Part에는 글, 파일, 주소, 데이터가 들어갑니다.</td><td data-l="이 테스트에서">모두 글 Part 하나만 씁니다.</td></tr>
+        <tr><td data-l="개념">Task</td><td data-l="뜻">진행이 필요한 일에 붙는 작업 번호표. 일이 진행되는 동안 상태가 바뀌고, 산출물과 대화 기록을 함께 가집니다. Message로 답할지 Task로 답할지는 받는 에이전트가 정합니다.</td><td data-l="이 테스트에서">Coordinator만 Task를 만들고, 작업 에이전트 셋은 Message로 바로 답합니다.</td></tr>
+        <tr><td data-l="개념">context ID</td><td data-l="뜻">한 대화에 속한 여러 메시지와 Task를 묶는 값. 대화를 이어 가려면 같은 값을 실어 보냅니다.</td><td data-l="이 테스트에서">요청마다 새 값이 만들어져서, 앞 대화를 기억하지 않습니다.</td></tr>
+        <tr><td data-l="개념">Artifact</td><td data-l="뜻">작업이 만든 산출물. 진행 소식(status)과 따로 전달됩니다. 한 Task에 여러 개가 있을 수 있고, 조각으로 나눠 보낼 수도 있습니다.</td><td data-l="이 테스트에서">Coordinator가 답을 Artifact 하나로 묶습니다.</td></tr>
+        <tr><td data-l="개념">전송 방식</td><td data-l="뜻">JSON-RPC, gRPC, HTTP+JSON 가운데 카드에 적힌 방식으로 부릅니다.</td><td data-l="이 테스트에서">모두 JSON-RPC입니다.</td></tr>
+        <tr><td data-l="개념">결과 받는 방법</td><td data-l="뜻">① 스트리밍: 연결을 열어 두고 소식을 차례로 받음(SSE) ② 다시 묻기: 나중에 Task 상태를 조회함(GetTask) ③ 푸시 알림: 끝나면 상대가 내 주소(웹훅)로 알려 줌</td><td data-l="이 테스트에서">client.py는 스트리밍, Coordinator가 작업 에이전트를 부를 때는 답이 올 때까지 기다리는 일반 호출입니다. ②와 ③은 쓰지 않습니다.</td></tr>
       </table>
       <h2>한 줄로 보면</h2>
       <p>client.py는 Coordinator 하나하고만 이야기합니다. Coordinator가 뒤에서 작업 에이전트를 골라 일을 맡기고, 받은 답을 결과물로 묶어 돌려줍니다. 그림의 9단계는 이 과정을 순서대로 펼친 것입니다.</p>
       <h2>단계별 설명</h2>
       <table>
-        <tr><th>단계</th><th>무슨 일이 일어나나</th><th>알아 둘 점</th></tr>
-        <tr><td>1 전송</td><td>client.py가 Coordinator 카드를 먼저 읽고(그림에는 생략), 문장을 <code>SendStreamingMessage</code>로 보냅니다.</td><td>스트리밍이라 연결을 열어 둔 채(SSE) 진행 상황을 하나씩 받습니다.</td></tr>
-        <tr><td>2 Task 생성</td><td>Coordinator가 이 요청의 작업 번호표(Task)를 만들어 먼저 돌려줍니다. 상태는 SUBMITTED입니다.</td><td>이후 모든 진행 소식이 이 Task 번호로 묶입니다.</td></tr>
-        <tr><td>3~4 카드 조회</td><td>작업 에이전트 3개의 카드(<code>/.well-known/agent-card.json</code>)를 차례로 읽습니다.</td><td>JSON-RPC가 아니라 일반 HTTP GET입니다. 요청이 올 때마다 새로 읽고, 3초 안에 답이 없는 에이전트는 꺼진 것으로 보고 건너뜁니다.</td></tr>
-        <tr><td>5 고르기</td><td>카드의 스킬 태그 중 요청 문장에 들어 있는 것을 셉니다. "계산 12*7+3"은 Calc 태그 3개(계산, *, +)가 맞아 Calc가 뽑힙니다.</td><td>개수가 같으면 목록에서 앞선 에이전트, 하나도 안 맞으면 기본 에이전트(Echo)가 맡습니다. <strong>이 고르는 규칙은 A2A 규격이 아니라 이 테스트가 만든 것입니다.</strong></td></tr>
-        <tr><td>6 WORKING</td><td>"Calc Agent에 위임 중... (태그 일치: …)"라는 상태 소식을 client.py에 보냅니다.</td><td>괄호 안이 고른 이유라서, 엉뚱한 곳으로 갔을 때 원인을 바로 봅니다.</td></tr>
-        <tr><td>7 전달</td><td>Coordinator가 이번에는 클라이언트가 되어 Calc에 <code>SendMessage</code>를 보냅니다.</td><td>여기는 스트리밍을 끄고 답이 다 올 때까지 기다립니다. 한 에이전트가 서버이면서 클라이언트인 점이 A2A 중계의 핵심입니다.</td></tr>
-        <tr><td>8 응답</td><td>Calc가 식을 계산해 Message 하나("12*7+3 = 87")로 바로 답합니다.</td><td>짧은 일이라 Task를 만들지 않고 Message로 끝냅니다.</td></tr>
-        <tr><td>9 결과</td><td>Coordinator가 답을 Artifact(결과물)로 담아 보내고 상태를 COMPLETED로 바꿉니다.</td><td>Artifact는 작업이 만든 산출물이라 진행 소식(status)과 따로 옵니다. 이 테스트는 하나만 보내지만, 여러 개이거나 조각으로 나뉠 수도 있습니다.</td></tr>
+        <tr class="hd"><th>단계</th><th>무슨 일이 일어나나</th><th>알아 둘 점</th></tr>
+        <tr><td data-l="단계">1 전송</td><td data-l="무슨 일이 일어나나">client.py가 Coordinator 카드를 먼저 읽고(그림에는 생략), 문장을 <code>SendStreamingMessage</code>로 보냅니다.</td><td data-l="알아 둘 점">스트리밍이라 연결을 열어 둔 채(SSE) 진행 상황을 하나씩 받습니다.</td></tr>
+        <tr><td data-l="단계">2 Task 생성</td><td data-l="무슨 일이 일어나나">Coordinator가 이 요청의 작업 번호표(Task)를 만들어 먼저 돌려줍니다. 상태는 SUBMITTED입니다.</td><td data-l="알아 둘 점">이후 모든 진행 소식이 이 Task 번호로 묶입니다.</td></tr>
+        <tr><td data-l="단계">3~4 카드 조회</td><td data-l="무슨 일이 일어나나">작업 에이전트 3개의 카드(<code>/.well-known/agent-card.json</code>)를 차례로 읽습니다.</td><td data-l="알아 둘 점">JSON-RPC가 아니라 일반 HTTP GET입니다. 요청이 올 때마다 새로 읽고, 3초 안에 답이 없는 에이전트는 꺼진 것으로 보고 건너뜁니다.</td></tr>
+        <tr><td data-l="단계">5 고르기</td><td data-l="무슨 일이 일어나나">카드의 스킬 태그 중 요청 문장에 들어 있는 것을 셉니다. "계산 12*7+3"은 Calc 태그 3개(계산, *, +)가 맞아 Calc가 뽑힙니다.</td><td data-l="알아 둘 점">개수가 같으면 목록에서 앞선 에이전트, 하나도 안 맞으면 기본 에이전트(Echo)가 맡습니다. <strong>이 고르는 규칙은 A2A 규격이 아니라 이 테스트가 만든 것입니다.</strong></td></tr>
+        <tr><td data-l="단계">6 WORKING</td><td data-l="무슨 일이 일어나나">"Calc Agent에 위임 중... (태그 일치: …)"라는 상태 소식을 client.py에 보냅니다.</td><td data-l="알아 둘 점">괄호 안이 고른 이유라서, 엉뚱한 곳으로 갔을 때 원인을 바로 봅니다.</td></tr>
+        <tr><td data-l="단계">7 전달</td><td data-l="무슨 일이 일어나나">Coordinator가 이번에는 클라이언트가 되어 Calc에 <code>SendMessage</code>를 보냅니다.</td><td data-l="알아 둘 점">여기는 스트리밍을 끄고 답이 다 올 때까지 기다립니다. 한 에이전트가 서버이면서 클라이언트인 점이 A2A 중계의 핵심입니다.</td></tr>
+        <tr><td data-l="단계">8 응답</td><td data-l="무슨 일이 일어나나">Calc가 식을 계산해 Message 하나("12*7+3 = 87")로 바로 답합니다.</td><td data-l="알아 둘 점">짧은 일이라 Task를 만들지 않고 Message로 끝냅니다.</td></tr>
+        <tr><td data-l="단계">9 결과</td><td data-l="무슨 일이 일어나나">Coordinator가 답을 Artifact(결과물)로 담아 보내고 상태를 COMPLETED로 바꿉니다.</td><td data-l="알아 둘 점">Artifact는 작업이 만든 산출물이라 진행 소식(status)과 따로 옵니다. 이 테스트는 하나만 보내지만, 여러 개이거나 조각으로 나뉠 수도 있습니다.</td></tr>
       </table>
       <h2>직접 돌려 보면 (2027-01-01 실행 결과)</h2>
       <pre>$ .venv/bin/python client.py "계산 12*7+3"
@@ -178,5 +194,20 @@
 
     </section>
   </div>
+
+  <script>
+  (() => {
+    const box = document.querySelector('.diagram-container'), frame = document.querySelector('.frame');
+    const edge = () => {
+      const x = box.scrollLeft, max = box.scrollWidth - box.clientWidth;
+      frame.classList.toggle('scroll-more', max > 2);
+      box.classList.toggle('more-l', x > 2);
+      box.classList.toggle('more-r', x < max - 2);
+    };
+    box.addEventListener('scroll', edge, { passive: true });
+    addEventListener('resize', edge);
+    edge();
+  })();
+  </script>
 </body>
 </html>
