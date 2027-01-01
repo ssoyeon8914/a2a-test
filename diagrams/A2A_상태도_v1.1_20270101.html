@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>A2A 상태도 v1.0 (2027-01-01)</title>
+  <title>A2A 상태도 v1.1 (2027-01-01)</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
@@ -40,7 +40,7 @@
 </head>
 <body>
   <div class="frame">
-    <p class="eyebrow">STATE MACHINE · A2A 테스트 · v1.0 · 2027-01-01</p>
+    <p class="eyebrow">STATE MACHINE · A2A 테스트 · v1.1 · 2027-01-01</p>
     <h1>Coordinator Task 상태 변화</h1>
     <p class="note">Coordinator가 만든 Task의 상태 변화입니다. 숫자는 <code>coordinator_agent.py</code>의 줄 번호입니다. 카드를 한 장도 못 읽으면 working을 거치지 않고 바로 failed가 됩니다.</p>
     <div class="diagram-container">
@@ -130,13 +130,13 @@
    - task             TASK_STATE_SUBMITTED
    - status_update    TASK_STATE_FAILED      사용할 수 있는 작업 에이전트가 없습니다: http://127.0.0.1:9001, …</pre>
       <h2>이 테스트에서 쓰지 않는 상태</h2>
-      <p>A2A 1.0에는 상태가 네 개 더 있습니다. 실제 서비스를 연동할 때는 이 상태들도 처리해야 합니다.</p>
+      <p>A2A 1.0에는 상태가 네 개 더 있습니다. 상태는 두 종류로 나뉩니다. <strong>끝 상태</strong>(completed, failed, canceled, rejected)가 되면 그 Task는 더 바뀌지 않습니다. <strong>멈춤 상태</strong>(input-required, auth-required)는 일이 잠시 멈춘 것이라, 부르는 쪽이 같은 Task로 답을 보내면 이어서 진행합니다. 실제 서비스를 연동할 때는 이 상태들도 처리해야 합니다.</p>
       <table>
-        <tr><th>상태</th><th>뜻</th></tr>
-        <tr><td>input-required</td><td>일하다가 사람에게 추가 입력이 필요함</td></tr>
-        <tr><td>auth-required</td><td>일하다가 추가 인증이 필요함</td></tr>
-        <tr><td>canceled</td><td>요청한 쪽이 취소함. 이 테스트의 에이전트는 취소를 지원하지 않음</td></tr>
-        <tr><td>rejected</td><td>받는 쪽이 일을 거절함</td></tr>
+        <tr><th>상태</th><th>구분</th><th>뜻</th></tr>
+        <tr><td>input-required</td><td>멈춤</td><td>일하다가 사람에게 추가 입력이 필요함</td></tr>
+        <tr><td>auth-required</td><td>멈춤</td><td>일하다가 추가 인증이 필요함</td></tr>
+        <tr><td>canceled</td><td>끝</td><td>요청한 쪽이 취소함. 이 테스트의 에이전트는 취소를 지원하지 않음</td></tr>
+        <tr><td>rejected</td><td>끝</td><td>받는 쪽이 일을 거절함</td></tr>
       </table>
 
     </section>

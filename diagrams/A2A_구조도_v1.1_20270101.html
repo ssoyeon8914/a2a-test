@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>A2A 구조도 v1.0 (2027-01-01)</title>
+  <title>A2A 구조도 v1.1 (2027-01-01)</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
@@ -40,7 +40,7 @@
 </head>
 <body>
   <div class="frame">
-    <p class="eyebrow">ARCHITECTURE · A2A 테스트 · v1.0 · 2027-01-01</p>
+    <p class="eyebrow">ARCHITECTURE · A2A 테스트 · v1.1 · 2027-01-01</p>
     <h1>에이전트 4개와 A2A Inspector 구성</h1>
     <p class="note">모든 에이전트는 <code>127.0.0.1</code>에서 돌고, 카드는 <code>/.well-known/agent-card.json</code>에서 읽습니다. Inspector는 Coordinator(9000)를 열지만 주소만 바꾸면 Echo 등 다른 카드도 열 수 있습니다.</p>
     <div class="diagram-container">
@@ -115,7 +115,7 @@
 <line x1="40" y1="488" x2="960" y2="488" stroke="rgba(26,39,68,0.1)" stroke-width="0.8"/>
 <text x="40" y="508" fill="#4a6285" font-size="12" font-weight="500" font-family="'Geist', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui, sans-serif" text-anchor="start">범례</text>
 <line x1="88" y1="504" x2="116" y2="504" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#arrow)"/>
-<text x="124" y="508" fill="#3d4f72" font-size="12" font-family="'Geist', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui, sans-serif" text-anchor="start">A2A 호출 (JSON-RPC)</text>
+<text x="124" y="508" fill="#3d4f72" font-size="12" font-family="'Geist', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui, sans-serif" text-anchor="start">A2A 호출 (HTTP)</text>
 <rect x="288" y="498" width="28" height="12" rx="2" fill="rgba(27,79,156,0.08)" stroke="#1b4f9c" stroke-width="1"/>
 <text x="324" y="508" fill="#3d4f72" font-size="12" font-family="'Geist', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui, sans-serif" text-anchor="start">중계 에이전트</text>
 <rect x="432" y="498" width="28" height="12" rx="2" fill="rgba(26,39,68,0.02)" stroke="rgba(26,39,68,0.25)" stroke-width="0.8" stroke-dasharray="4,3"/>
@@ -124,7 +124,7 @@
     </div>
     <section class="explain">
       <h2>한 줄로 보면</h2>
-      <p>부르는 쪽(client.py, Inspector)은 Coordinator 주소 하나만 압니다. 작업 에이전트 세 개는 서로를 모르고, Coordinator만 이들을 찾아 일을 나눠 줍니다. 그림의 화살표는 모두 HTTP 위의 A2A 호출(JSON-RPC)입니다.</p>
+      <p>부르는 쪽(client.py, Inspector)은 Coordinator 주소 하나만 압니다. 작업 에이전트 세 개는 서로를 모르고, Coordinator만 이들을 찾아 일을 나눠 줍니다. 화살표 하나에는 호출이 두 가지 들어 있습니다. 카드를 읽을 때는 일반 HTTP GET이고, 메시지를 보낼 때는 JSON-RPC입니다.</p>
       <h2>상자별 역할</h2>
       <table>
         <tr><th>상자</th><th>역할</th><th>파일</th></tr>
@@ -140,6 +140,8 @@
         <li>상자 안 <code>:9001</code> 같은 숫자는 포트입니다. 모두 내 PC(<code>127.0.0.1</code>)에서 돕니다.</li>
         <li><code>skill echo</code>처럼 적힌 것은 카드에 적힌 스킬 id이고, "태그" 줄이 Coordinator가 고를 때 보는 단어입니다.</li>
         <li>Coordinator 상자의 <code>:51 · :63 · :79</code>는 <code>coordinator_agent.py</code>에서 카드 조회(discover), 고르기(choose), 전달(send)이 있는 줄입니다.</li>
+        <li><strong>태그로 고르는 규칙은 A2A 규격이 아니라 이 테스트가 직접 만든 것입니다</strong>(<code>coordinator_agent.py:63-76</code>). A2A는 카드에 스킬과 태그를 적는 형식만 정하고, 어느 에이전트에 맡길지는 부르는 쪽이 정합니다.</li>
+        <li>카드마다 지원하는 전송 방식이 적혀 있고, 네 에이전트 모두 JSON-RPC입니다. A2A 1.0에는 gRPC와 HTTP+JSON 방식도 있습니다.</li>
         <li>점선 상자(작업 에이전트)가 Coordinator가 고를 수 있는 후보 목록이고, 환경변수 <code>WORKER_URLS</code>로 정합니다.</li>
       </ul>
       <h2>바꿔 보고 싶을 때</h2>
