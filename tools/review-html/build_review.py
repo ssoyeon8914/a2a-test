@@ -8,9 +8,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-SRC = ROOT / 'A2A_연동표준_검토_v1.1_20261230.md'
-OUT = ROOT / 'A2A_연동표준_검토_v1.1_20261230.html'
-VERSION = 'v1.1'
+SRC = ROOT / 'A2A_연동표준_검토_v1.2_20270101.md'
+OUT = ROOT / 'A2A_연동표준_검토_v1.2_20270101.html'
+VERSION = 'v1.2'
 
 t = SRC.read_text(encoding='utf-8')
 title = re.search(r'(?m)^# (.+)$', t).group(1)
@@ -31,5 +31,5 @@ with tempfile.NamedTemporaryFile('w', suffix='.md', delete=False, encoding='utf-
 subprocess.run([sys.executable, str(HERE / 'build.py'), f.name, str(OUT),
                 '--config', str(HERE / 'config.json'), '--template', str(HERE / 'template.html')], check=True)
 h = OUT.read_text(encoding='utf-8')
-h = re.sub(r'<title>[^<]*</title>', f'<title>{title} {VERSION} (2026-12-30)</title>', h, count=1)
+h = re.sub(r'<title>[^<]*</title>', f'<title>{title} {VERSION} (2027-01-01)</title>', h, count=1)
 OUT.write_text(h, encoding='utf-8')

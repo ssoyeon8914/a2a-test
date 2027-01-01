@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A2A 연동 표준 채택 검토 v1.1 (2026-12-30)</title>
-<meta name="claude:search" content="A2A 연동 표준 채택 검토. A2A는 에이전트끼리 메시지를 주고받는 형식만 정합니다. 어떤 에이전트를 믿을지, 어떤 데이터를 넘겨도 되는지, 장애가 나면 누가 책임지는지는 규격 밖의 일입니다. 그래서 A2A를 표준으로 정하려면 아래 10개 분야의 사내 규칙을 함께 만들어야 합니다. 그중 세 가지는 첫 연동을 시작하기 전에 정해야 합니다. 나머지는 시범 연동을 하면서 채워도 됩니다. 색 띠로 구획을 나눈 기술 설계 문서 페이지.">
+<title>A2A 연동 표준 채택 검토 v1.2 (2027-01-01)</title>
+<meta name="claude:search" content="A2A 연동 표준 채택 검토. A2A는 에이전트끼리 메시지를 주고받는 형식만 정합니다. 어떤 에이전트를 믿을지, 어떤 데이터를 넘겨도 되는지, 장애가 나면 누가 책임지는지는 규격 밖의 일입니다. 그래서 A2A를 표준으로 정하려면 아래 10개 분야의 사내 규칙을 함께 만들어야 합니다. 그중 세 가지는 첫 연동을 시작하기 전에 정해야 합니다. 나머지는 시범 연동을 하면서 채워도 됩니다. 우려되는 점을 줄이는 방안은 &quot;개선 방안&quot;에 정리했습니다. 색 띠로 구획을 나눈 기술 설계 문서 페이지.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@800&family=Instrument+Sans:wght@400;600&family=Noto+Sans+KR:wght@400;600;800&display=swap">
 <style>
@@ -57,10 +57,10 @@ a{color:inherit}
 @media(max-width:760px){.flow{grid-template-columns:minmax(0,1fr);gap:22px}.k2b,.k3b{grid-column:1}.r1 .box:not(:last-child)::after{top:auto;bottom:-20px;right:auto;left:50%;width:0;height:16px;border-top:0;border-left:2px solid var(--blk)}.r1 .box:not(:last-child)::before{top:auto;bottom:-22px;right:auto;left:calc(50% - 4px);border:5px solid transparent;border-top:7px solid var(--blk);border-bottom:0}.r1 .box.k3::after{border-left:2px dashed var(--red)}.r1 .box.k3::before{border-top-color:var(--red)}.tag{top:auto;bottom:-20px;right:auto;left:calc(50% + 12px)}.k2b::before,.k3b::before{display:none}}
 </style>
 <header class="hero">
-<p class="meta">v1.1 · 2026-12-30 · 원본 A2A_연동표준_검토_v1.1_20261230.md · 근거 a2a-test 저장소 테스트 (a2a-sdk 1.4.1, A2A 1.0)</p>
+<p class="meta">v1.2 · 2027-01-01 · 원본 A2A_연동표준_검토_v1.2_20270101.md · 근거 a2a-test 저장소 테스트 (a2a-sdk 1.4.1, A2A 1.0)</p>
 <h1>A2A 연동 표준 채택 검토</h1>
 <div class="lead"><p>A2A는 에이전트끼리 메시지를 주고받는 형식만 정합니다. 어떤 에이전트를 믿을지, 어떤 데이터를 넘겨도 되는지, 장애가 나면 누가 책임지는지는 규격 밖의 일입니다. 그래서 A2A를 표준으로 정하려면 아래 10개 분야의 사내 규칙을 함께 만들어야 합니다.</p>
-<p>그중 세 가지는 첫 연동을 시작하기 전에 정해야 합니다. 나머지는 시범 연동을 하면서 채워도 됩니다.</p></div>
+<p>그중 세 가지는 첫 연동을 시작하기 전에 정해야 합니다. 나머지는 시범 연동을 하면서 채워도 됩니다. 우려되는 점을 줄이는 방안은 "개선 방안"에 정리했습니다.</p></div>
 <div class="own"><div class="o-red"><b>보안팀</b><p>인증 방식과 데이터 반출 기준을 첫 연동 전에 함께 정합니다.</p></div><div class="o-blk"><b>개발 담당</b><p>규격 버전과 필수 기능을 고정하고, 테스트 코드의 운영 전 변경 5곳을 반영합니다.</p></div><div class="o-soft"><b>인프라팀</b><p>방화벽, DMZ, 프록시 경유와 스트리밍 버퍼링 설정을 맞춥니다.</p></div></div>
 <figure class="arch" aria-label="A2A 규격이 정하는 범위와 사내 규칙이 정할 범위">
 <h2>A2A는 가운데 메시지만 정하고, 양쪽 끝은 사내 규칙이 정한다</h2>
@@ -91,7 +91,7 @@ a{color:inherit}
 .pl:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 @media(min-width:900px){.nav{position:sticky;top:0}}
 </style>
-<nav class="nav" aria-label="부 이동"><div class="scroll"><a href="#p1" class="pl t-red">먼저 정할 것</a><a href="#p2" class="pl t-soft">검토 근거</a><a href="#p3" class="pl t-blk">분야별 항목</a><a href="#p4" class="pl t-blk">코드 변경</a><a href="#p5" class="pl t-soft">다음 단계</a></div></nav>
+<nav class="nav" aria-label="부 이동"><div class="scroll"><a href="#p1" class="pl t-red">먼저 정할 것</a><a href="#p2" class="pl t-soft">검토 근거</a><a href="#p3" class="pl t-blk">분야별 항목</a><a href="#p4" class="pl t-red">개선 방안</a><a href="#p5" class="pl t-blk">코드 변경</a><a href="#p6" class="pl t-soft">다음 단계</a></div></nav>
 
 <style>
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px 80px;display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
@@ -133,7 +133,7 @@ tbody tr:hover{background:var(--soft)}
 .foot{color:var(--mute);font-size:11.5px;border-top:1px solid var(--line);padding-top:12px;margin-top:40px}
 </style>
 <div class="wrap">
-<aside class="toc" aria-label="목차"><div class="tocg t-red"><a class="toch" href="#p1">먼저 정할 것</a><ol></ol></div><div class="tocg t-soft"><a class="toch" href="#p2">검토 근거</a><ol></ol></div><div class="tocg t-blk"><a class="toch" href="#p3">분야별 항목</a><ol><li><a href="#s1">1. 버전과 규격 범위</a></li><li><a href="#s2">2. 에이전트 찾기와 신뢰</a></li><li><a href="#s3">3. 인증과 권한</a></li><li><a href="#s4">4. 데이터와 보안</a></li><li><a href="#s5">5. 네트워크와 인프라</a></li><li><a href="#s6">6. 작업 흐름</a></li><li><a href="#s7">7. 오류와 장애</a></li><li><a href="#s8">8. 운영</a></li><li><a href="#s9">9. 거버넌스와 계약</a></li><li><a href="#s10">10. 테스트와 검증</a></li></ol></div><div class="tocg t-blk"><a class="toch" href="#p4">코드 변경</a><ol></ol></div><div class="tocg t-soft"><a class="toch" href="#p5">다음 단계</a><ol></ol></div></aside>
+<aside class="toc" aria-label="목차"><div class="tocg t-red"><a class="toch" href="#p1">먼저 정할 것</a><ol></ol></div><div class="tocg t-soft"><a class="toch" href="#p2">검토 근거</a><ol></ol></div><div class="tocg t-blk"><a class="toch" href="#p3">분야별 항목</a><ol><li><a href="#s1">1. 버전과 규격 범위</a></li><li><a href="#s2">2. 에이전트 찾기와 신뢰</a></li><li><a href="#s3">3. 인증과 권한</a></li><li><a href="#s4">4. 데이터와 보안</a></li><li><a href="#s5">5. 네트워크와 인프라</a></li><li><a href="#s6">6. 작업 흐름</a></li><li><a href="#s7">7. 오류와 장애</a></li><li><a href="#s8">8. 운영</a></li><li><a href="#s9">9. 거버넌스와 계약</a></li><li><a href="#s10">10. 테스트와 검증</a></li></ol></div><div class="tocg t-red"><a class="toch" href="#p4">개선 방안</a><ol><li><a href="#s11">먼저 정할 세 가지의 방안</a></li><li><a href="#s12">나머지 우려의 방안</a></li></ol></div><div class="tocg t-blk"><a class="toch" href="#p5">코드 변경</a><ol></ol></div><div class="tocg t-soft"><a class="toch" href="#p6">다음 단계</a><ol></ol></div></aside>
 <main>
 <section class="part t-red" id="p1"><header class="phead"><span class="pnum">1</span><h2>먼저 정할 것</h2></header><div class="pbody"><div class="scroll"><table class="stack">
 <thead>
@@ -234,7 +234,7 @@ tbody tr:hover{background:var(--soft)}
 <tbody>
 <tr>
 <td>서비스끼리 서로 확인</td>
-<td>카드에 선언하는 인증 방식(Bearer, API key, OAuth2 등) 가운데 사내 표준을 정합니다. 사내 연동은 ADFS 기반 OAuth2·OIDC나 mTLS가 후보입니다</td>
+<td>카드에 선언하는 인증 방식(Bearer, API key, OAuth2 등) 가운데 사내 표준을 정합니다. 사내 연동은 ADFS 기반 OAuth2, OIDC나 mTLS가 후보입니다</td>
 </tr>
 <tr>
 <td>사용자 권한을 넘길지</td>
@@ -447,7 +447,7 @@ tbody tr:hover{background:var(--soft)}
 <tbody>
 <tr>
 <td>규격을 지키는지</td>
-<td>Inspector의 카드·메시지 검증 결과(No problems)를 등록 조건으로 씁니다</td>
+<td>Inspector의 카드와 메시지 검증 결과(No problems)를 등록 조건으로 씁니다</td>
 </tr>
 <tr>
 <td>연동 회귀 테스트</td>
@@ -459,7 +459,105 @@ tbody tr:hover{background:var(--soft)}
 </tr>
 </tbody>
 </table></div></div></section>
-<section class="part t-blk" id="p4"><header class="phead"><span class="pnum">4</span><h2>테스트 코드를 운영에 쓰기 전 바꿀 곳</h2></header><div class="pbody"><p><code>a2a-test</code>의 코드는 프로토콜 확인용입니다. 운영 연동에 쓰려면 아래를 먼저 바꿔야 합니다.</p>
+<section class="part t-red" id="p4"><header class="phead"><span class="pnum">4</span><h2>개선 방안</h2></header><div class="pbody"><p>우려되는 점은 대부분 A2A 바깥에서 막아야 합니다. 에이전트마다 따로 막게 하면 서비스마다 방식이 달라지므로, 아래 세 가지를 공통으로 두고 그 위에 분야별 방안을 얹습니다.</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>공통 구성</th>
+<th>하는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>게이트웨이</td>
+<td>모든 에이전트 앞에 둡니다. 토큰 확인, 외부 반출 차단, 호출 한도, 감사 로그를 여기서 한 번에 처리합니다</td>
+</tr>
+<tr>
+<td>사내 등록소</td>
+<td>에이전트 목록, 담당자, 허용 범위, 상대가 쓰는 모델을 적어 둡니다. 에이전트를 찾을 때는 등록소만 봅니다</td>
+</tr>
+<tr>
+<td>사내 규격 문서</td>
+<td>규격 버전, 필수 기능, 오류 처리 방식을 한 장으로 고정합니다</td>
+</tr>
+</tbody>
+</table></div>
+<p>게이트웨이를 Azure API Management로 둘지, 사내에 이미 있는 게이트웨이를 쓸지는 인프라팀과 정합니다.</p>
+<h3 id="s11">먼저 정할 세 가지의 방안</h3>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>우려</th>
+<th>개선 방안</th>
+<th>협의</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>서비스마다 인증 방식이 달라짐</td>
+<td>서비스끼리는 ADFS에서 OAuth2 토큰(client credentials)을 받고, 게이트웨이가 한 곳에서 확인합니다. 사용자 대신 부를 때는 토큰을 다시 발급받아(token exchange) 받는 곳과 범위를 좁힙니다. 카드에 인증 방식 선언을 필수로 합니다</td>
+<td>보안팀</td>
+</tr>
+<tr>
+<td>사내 데이터가 외부 LLM으로 넘어감</td>
+<td>외부 호출은 기본으로 막고 등록소 허용 목록에 있는 곳만 엽니다. 등록할 때 상대가 쓰는 모델, 데이터 처리 위치, 학습 미사용 약정을 필수로 받습니다. 게이트웨이 출구에서 데이터 등급을 확인하고 개인정보를 가립니다</td>
+<td>보안팀</td>
+</tr>
+<tr>
+<td>버전이 달라 호출이 실패함</td>
+<td>사내 규격 문서에 "A2A 1.0, JSON-RPC, 스트리밍 필수, 푸시 알림 선택"처럼 적고 SDK 버전을 고정합니다. Inspector 검증 통과를 등록 조건으로 둡니다</td>
+<td>개발 담당</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s12">나머지 우려의 방안</h3>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>우려</th>
+<th>개선 방안</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>프롬프트 주입</td>
+<td>받은 답은 시스템 지시가 아니라 데이터 칸에만 넣습니다. 결재, 메일 발송, 데이터 변경처럼 실행이 따르는 작업은 사람 승인을 거칩니다</td>
+</tr>
+<tr>
+<td>푸시 알림 주소 악용(SSRF)</td>
+<td>알림 주소는 허용 도메인만 받고 사내 IP 대역은 막습니다. 알림에는 서명을 붙여 확인합니다</td>
+</tr>
+<tr>
+<td>엉뚱한 에이전트로 일이 감</td>
+<td>지금은 맞는 곳이 없으면 기본 에이전트로(<code>coordinator_agent.py:73-75</code>), 기본 에이전트가 꺼져 있으면 목록의 첫 에이전트로(<code>coordinator_agent.py:76</code>) 넘깁니다. 등록소의 라우팅 규칙으로만 보내고, 맞는 곳이 없으면 거절합니다</td>
+</tr>
+<tr>
+<td>재시작이나 여러 대 운영 시 작업이 사라짐</td>
+<td>SDK 1.4.1에 있는 DB 저장소(<code>DatabaseTaskStore</code>, <code>DatabasePushNotificationConfigStore</code>)로 바꿉니다</td>
+</tr>
+<tr>
+<td>취소가 안 됨</td>
+<td>에이전트 네 개의 <code>cancel</code>을 구현해 "취소됨" 상태를 돌려줍니다</td>
+</tr>
+<tr>
+<td>여러 단계 위임, 서로 부르기 반복</td>
+<td>메시지에 위임 단계 수를 실어 보내고 정한 단계(예: 3)를 넘으면 거절합니다. 전체 시간 제한과 서비스별 호출 한도를 둡니다</td>
+</tr>
+<tr>
+<td>장애가 다른 서비스로 번짐</td>
+<td>시간 제한과 재시도 횟수를 정하고, 메시지 ID로 같은 요청을 두 번 처리하지 않습니다. 계속 실패하는 상대는 잠시 호출을 끊습니다(circuit breaker)</td>
+</tr>
+<tr>
+<td>로그에 토큰이 찍힘</td>
+<td>토큰과 개인정보를 가리는 로그 처리를 공용 라이브러리에 넣습니다. Inspector는 개발 PC에서만 쓰고 Host agent 기능은 끕니다</td>
+</tr>
+<tr>
+<td>요청 경로와 데이터 흐름을 모름</td>
+<td>에이전트 여러 개를 거쳐도 하나로 이어 보는 추적 ID를 붙이고, 감사 로그는 게이트웨이에서 남깁니다</td>
+</tr>
+</tbody>
+</table></div></div></section>
+<section class="part t-blk" id="p5"><header class="phead"><span class="pnum">5</span><h2>테스트 코드를 운영에 쓰기 전 바꿀 곳</h2></header><div class="pbody"><p><code>a2a-test</code>의 코드는 프로토콜 확인용입니다. 운영 연동에 쓰려면 아래를 먼저 바꿔야 합니다.</p>
 <div class="scroll"><table class="stack">
 <thead>
 <tr>
@@ -496,7 +594,7 @@ tbody tr:hover{background:var(--soft)}
 </tr>
 </tbody>
 </table></div></div></section>
-<section class="part t-soft" id="p5"><header class="phead"><span class="pnum">5</span><h2>다음 단계 제안</h2></header><div class="pbody"><div class="scroll"><table class="stack">
+<section class="part t-soft" id="p6"><header class="phead"><span class="pnum">6</span><h2>다음 단계 제안</h2></header><div class="pbody"><div class="scroll"><table class="stack">
 <thead>
 <tr>
 <th>순서</th>
@@ -507,28 +605,33 @@ tbody tr:hover{background:var(--soft)}
 <tbody>
 <tr>
 <td>1</td>
-<td>먼저 정할 세 가지(인증, 데이터 반출, 버전·필수 기능) 결정</td>
+<td>먼저 정할 세 가지(인증, 데이터 반출, 버전과 필수 기능)를 정하고 사내 규격 문서 초안 작성</td>
 <td>보안팀, 개발 담당</td>
 </tr>
 <tr>
 <td>2</td>
+<td>게이트웨이와 등록소를 최소 기능(허용 목록, 토큰 확인)으로 준비</td>
+<td>인프라팀, 보안팀</td>
+</tr>
+<tr>
+<td>3</td>
 <td>사내 서비스 하나를 골라 시범 연동. 위 표의 코드 변경을 반영한 에이전트로 진행</td>
 <td>대상 서비스 담당</td>
 </tr>
 <tr>
-<td>3</td>
+<td>4</td>
 <td>시범 연동 결과로 4~10번 분야의 규칙 초안 작성</td>
 <td>보안팀, 인프라팀</td>
 </tr>
 <tr>
-<td>4</td>
+<td>5</td>
 <td>등록 절차와 회귀 테스트를 갖춘 뒤 다른 서비스로 확대</td>
 <td>개발 담당</td>
 </tr>
 </tbody>
 </table></div>
 <p>이 문서는 테스트 결과와 A2A 규격에서 확인한 범위로 썼습니다. 서명된 카드 같은 세부 기능의 지원 범위는 채택 시점의 공식 규격 문서로 다시 확인해야 합니다.</p></div></section>
-<p class="foot">원본: A2A_연동표준_검토_v1.1_20261230.md. 카드 서명 같은 세부 기능은 채택 시점의 공식 규격 문서로 다시 확인해야 합니다.</p>
+<p class="foot">원본: A2A_연동표준_검토_v1.2_20270101.md. 카드 서명 같은 세부 기능은 채택 시점의 공식 규격 문서로 다시 확인해야 합니다.</p>
 </main>
 </div>
 
