@@ -21,7 +21,8 @@ A2A는 에이전트끼리 메시지를 주고받는 형식만 정합니다. 어�
 테스트 중 표준 검토와 직접 관련된 것을 확인했습니다.
 
 - SDK 0.x와 1.0은 상태 값 이름과 메서드명이 달라서 0.x 예제가 1.0에서 그대로 동작하지 않았습니다.
-- Inspector의 Host agent 기능은 켜기만 해도 메시지와 카드 내용을 Gemini로 보냈습니다.
+- Inspector의 Host agent와 대화하면 메시지, 에이전트 응답, 카드 내용이 Gemini로 넘어갑니다(Inspector 설명서에서 확인). Gemini API 키나 Vertex AI 설정이 환경변수에 있으면 켜집니다.
+- Claude 에이전트는 API 키를 설정하지 않아도 PC에 저장된 로그인 정보로 외부 API를 호출했습니다. 키가 없다는 것만으로는 데이터 반출이 막히지 않습니다.
 - Inspector 실행 로그(`inspector.log`)에 접속 토큰이 그대로 찍혔습니다.
 - 없는 메서드를 호출하면 에이전트가 `MethodNotFoundError`(`code -32601`)로 규격대로 거절했습니다.
 

@@ -189,7 +189,7 @@
    - status_update    TASK_STATE_WORKING     Calc Agent에 위임 중... (태그 일치: *, +, 계산)
    - artifact_update                         [Coordinator 정리] Calc Agent 응답 = 12*7+3 = 87
    - status_update    TASK_STATE_COMPLETED   완료</pre>
-      <p>첫 줄 <code>task</code>가 2단계, <code>status_update … WORKING</code>이 6단계, <code>artifact_update</code>와 <code>COMPLETED</code>가 9단계입니다. 3~5단계와 7~8단계는 Coordinator 안에서 일어나서 client.py 화면에는 나오지 않습니다. 이 부분까지 보려면 A2A Inspector의 Traffic 탭을 엽니다.</p>
+      <p>첫 줄 <code>task</code>가 2단계, <code>status_update … WORKING</code>이 6단계, <code>artifact_update</code>와 <code>COMPLETED</code>가 9단계입니다. 3~5단계와 7~8단계는 Coordinator 안에서 일어나서 client.py 화면에는 나오지 않습니다. 고른 에이전트와 받은 답은 Coordinator를 띄운 터미널의 로그에 찍힙니다. A2A Inspector의 Traffic 탭에는 Inspector와 Coordinator 사이의 통신만 나옵니다.</p>
 
 
     </section>

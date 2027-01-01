@@ -119,7 +119,7 @@
 <text x="816.0" y="276" fill="#1a2744" font-size="13" font-weight="600" font-family="'Geist', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui, sans-serif" text-anchor="middle">Claude Agent</text>
 <text x="816.0" y="291" fill="#3d4f72" font-size="10" font-family="'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle">:9002 · skill answer → Claude API</text>
 <text x="816" y="310" fill="#1a2744" font-size="11" font-family="'Geist', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui, sans-serif" text-anchor="middle">태그 claude · 설명 · 질문 · 요약 · 알려</text>
-<text x="816" y="326" fill="#3d4f72" font-size="11" font-family="'Geist', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui, sans-serif" text-anchor="middle">ANTHROPIC_API_KEY 필요</text>
+<text x="816" y="326" fill="#3d4f72" font-size="11" font-family="'Geist', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui, sans-serif" text-anchor="middle">API 키나 로그인 정보 필요</text>
 <rect x="680" y="352" width="272" height="96" rx="6" fill="#f4f7fb"/>
 <rect x="680" y="352" width="272" height="96" rx="6" fill="#ffffff" stroke="#1a2744" stroke-width="1"/>
 <rect x="688" y="360" width="44" height="12" rx="2" fill="none" stroke="rgba(26,39,68,0.25)" stroke-width="0.8"/>
@@ -148,7 +148,7 @@
         <tr><td data-l="상자">A2A Inspector</td><td data-l="역할">브라우저에서 카드를 검사하고 채팅으로 메시지를 보내는 확인 도구. 실제 JSON 송수신은 Traffic 탭에서 봅니다.</td><td data-l="파일"><code>tools/inspector-dl/</code></td></tr>
         <tr><td data-l="상자">Coordinator</td><td data-l="역할">중계 에이전트. 요청을 받으면 작업 에이전트 카드를 읽고, 태그로 하나를 골라 넘기고, 답을 결과물로 묶습니다. 직접 계산하거나 답하지는 않습니다.</td><td data-l="파일"><code>coordinator_agent.py</code></td></tr>
         <tr><td data-l="상자">Echo</td><td data-l="역할">받은 문장 앞에 <code>ECHO:</code>를 붙여 돌려줍니다. 맞는 태그가 없을 때 일을 받는 기본 에이전트입니다.</td><td data-l="파일"><code>echo_agent.py</code></td></tr>
-        <tr><td data-l="상자">Claude</td><td data-l="역할">질문을 Claude API에 보내 짧게 답합니다. API 키가 없으면 오류 문장으로 답합니다.</td><td data-l="파일"><code>claude_agent.py</code></td></tr>
+        <tr><td data-l="상자">Claude</td><td data-l="역할">질문을 Claude API에 보내 짧게 답합니다. API 키가 없으면 <code>~/.config/anthropic</code>의 로그인 정보를 쓰고, 둘 다 없으면 오류 문장으로 답합니다.</td><td data-l="파일"><code>claude_agent.py</code></td></tr>
         <tr><td data-l="상자">Calc</td><td data-l="역할">문장 속 사칙연산 식을 계산합니다. 키 없이 동작합니다.</td><td data-l="파일"><code>calc_agent.py</code></td></tr>
       </table>
       <h2>읽는 법</h2>

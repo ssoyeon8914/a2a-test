@@ -1,6 +1,6 @@
 """Claude 에이전트 (포트 9002): 받은 질문을 Claude에 보내 답을 돌려준다.
 
-필요: ANTHROPIC_API_KEY 환경변수
+필요: ANTHROPIC_API_KEY 환경변수 (없으면 SDK가 ~/.config/anthropic의 로그인 정보를 쓴다)
 """
 
 import os
@@ -21,7 +21,7 @@ PORT = 9002
 MODEL = os.environ.get('CLAUDE_MODEL', 'claude-opus-5-5')
 SYSTEM = '너는 A2A 테스트용 도우미다. 한국어로 3문장 이내로 짧게 답한다.'
 
-client = anthropic.AsyncAnthropic()  # ANTHROPIC_API_KEY를 환경변수에서 읽는다
+client = anthropic.AsyncAnthropic()  # ANTHROPIC_API_KEY → 로그인 정보 순으로 읽는다
 
 
 async def ask_claude(text: str) -> str:

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A2A Inspector 화면 가이드 v1.1 (2026-12-29)</title>
+<title>A2A Inspector 화면 가이드 v1.2 (2027-01-01)</title>
 <style>
   :root {
     --fg: #1d2329; --sub: #5b6670; --line: #e3e7eb; --bg: #f6f7f9;
@@ -83,7 +83,7 @@
 <div class="wrap">
 <nav id="nav">
   <div class="brand">A2A Inspector 화면 가이드</div>
-  <div class="ver">v1.1 · 2026-12-29</div>
+  <div class="ver">v1.2 · 2027-01-01</div>
   <div class="prog"><i id="progbar"></i></div>
   <div class="grp">시작하기</div>
   <a href="#s-run"><span class="dot"></span>0. 실행</a>
@@ -109,7 +109,7 @@
 <main>
 <header class="top">
   <h1>A2A Inspector 화면 가이드</h1>
-  <p>v1.1 · 2026-12-29 · a2a-inspector 1.0.0-alpha.2 (macOS arm64) 기준</p>
+  <p>v1.2 · 2027-01-01 · a2a-inspector 1.0.0-alpha.2 (macOS arm64) 기준</p>
   <p>Inspector 화면을 옆에 띄워 두고 위에서부터 따라 하면 됩니다. 사진의 주황 번호는 왼쪽 순서 번호와 같습니다. 한 단계를 마치면 오른쪽 위 <b>완료</b>에 체크해 두세요. 체크 상태는 이 브라우저에 남습니다.</p>
 </header>
 
@@ -120,15 +120,15 @@
     <div>
       <p>Inspector는 에이전트에 접속만 합니다. 에이전트를 먼저 켜야 합니다. 터미널에서 아래 명령을 차례로 실행합니다.</p>
       <ol class="todo">
-        <li data-k="1">Echo(9001), Claude(9002), Calc(9003), Coordinator(9000)를 켭니다. Claude는 API 키가 없어도 켜지고, 질문을 받으면 오류 문장으로 답합니다.</li>
-        <li data-k="2">Inspector를 켭니다. 터미널에 <code>http://127.0.0.1:8080/?token=...</code> 주소가 찍히고 브라우저가 열립니다.</li>
+        <li data-k="1">Echo(9001), Claude(9002), Calc(9003), Coordinator(9000)를 켭니다. Claude는 API 키가 없으면 <code>~/.config/anthropic</code>의 로그인 정보를 쓰고, 둘 다 없으면 오류 문장으로 답합니다.</li>
+        <li data-k="2">Inspector를 켭니다. 실행 파일이 없으면 README의 설치 방법대로 먼저 받습니다. 터미널에 <code>http://127.0.0.1:8080/?token=...</code> 주소가 찍히고 브라우저가 열립니다.</li>
         <li data-k="3">브라우저가 열리지 않으면 찍힌 주소를 그대로 복사해 엽니다. 토큰은 켤 때마다 바뀝니다.</li>
       </ol>
     </div>
     <div>
 <pre>cd ~/Documents/Workspace/a2a-test
 .venv/bin/python echo_agent.py &amp;
-.venv/bin/python claude_agent.py &amp;   <span class="c"># 키가 없으면 오류 문장으로 답함</span>
+.venv/bin/python claude_agent.py &amp;   <span class="c"># 키나 로그인 정보가 없으면 오류 문장으로 답함</span>
 .venv/bin/python calc_agent.py &amp;
 .venv/bin/python coordinator_agent.py &amp;
 tools/inspector-dl/a2a-inspector -a localhost:9000</pre>
@@ -400,17 +400,17 @@ tools/inspector-dl/a2a-inspector -a localhost:9000</pre>
     <tr><td>C-2</td><td><code>(100-25)/5</code></td><td>Calc Agent에 위임 중... (태그 일치: /)</td><td>Calc Agent 응답 = (100-25)/5 = 15</td></tr>
     <tr><td>C-3</td><td><code>10/0</code></td><td>Calc Agent에 위임 중... (태그 일치: /)</td><td>Calc Agent 응답 = 10/0 → 0으로 나눌 수 없습니다.</td></tr>
     <tr><td>C-4</td><td><code>따라해봐 안녕하세요</code></td><td>Echo Agent에 위임 중... (태그 일치: 따라)</td><td>Echo Agent 응답 = ECHO: 따라해봐 안녕하세요</td></tr>
-    <tr><td>C-5</td><td><code>A2A를 설명해줘</code></td><td>Claude Agent에 위임 중... (태그 일치: 설명)</td><td>키가 없으면 <code>[오류] Claude 인증 정보가 없습니다...</code>, 있으면 Claude의 답</td></tr>
+    <tr><td>C-5</td><td><code>A2A를 설명해줘</code></td><td>Claude Agent에 위임 중... (태그 일치: 설명)</td><td>Claude의 답. 키와 로그인 정보가 모두 없으면 <code>[오류] Claude 인증 정보가 없습니다...</code></td></tr>
     <tr><td>C-6</td><td><code>오늘 기분 어때?</code></td><td>Echo Agent에 위임 중... (일치하는 태그 없음 → 기본 에이전트)</td><td>Echo Agent 응답 = ECHO: 오늘 기분 어때?</td></tr>
   </table>
 </section>
 
 <!-- 8 -->
 <section class="step" id="s8">
-  <div class="head"><span class="tag opt">8</span><h2>Claude 연결 (API 키가 있을 때)</h2><label><input type="checkbox"> 완료</label></div>
+  <div class="head"><span class="tag opt">8</span><h2>Claude 연결 (API 키나 로그인 정보가 있을 때)</h2><label><input type="checkbox"> 완료</label></div>
   <div class="cols one">
     <ol class="todo">
-      <li data-k="1">터미널에서 Claude 에이전트만 끄고, 키를 넣어 다시 켭니다. 키는 채팅이나 문서에 붙여 넣지 말고 본인 터미널에서만 설정합니다.
+      <li data-k="1">터미널에서 Claude 에이전트만 끄고, 키를 넣어 다시 켭니다. 키는 채팅이나 문서에 붙여 넣지 말고 본인 터미널에서만 설정합니다. <code>~/.config/anthropic</code>에 로그인 정보가 있으면 이 순서는 건너뛰어도 됩니다.
 <pre>pkill -f claude_agent.py
 export ANTHROPIC_API_KEY=&lt;본인 키&gt;
 .venv/bin/python claude_agent.py &amp;</pre></li>
@@ -418,7 +418,7 @@ export ANTHROPIC_API_KEY=&lt;본인 키&gt;
       <li data-k="3">Inspector에서 Coordinator를 고르고 <code>A2A 프로토콜을 한 문장으로 설명해줘</code>를 보냅니다.</li>
     </ol>
     <div class="check"><b>확인</b> · working에 <code>Claude Agent에 위임 중... (태그 일치: 설명)</code>, Artifact에 <code>[Coordinator 정리] Claude Agent 응답 = …</code> 형태로 Claude의 한국어 답.</div>
-    <div class="note">이 단계는 API 키가 없어 아직 직접 확인하지 못했습니다.</div>
+    <div class="note">2027-01-01에 로그인 정보로 <code>client.py</code>에서 답변을 확인했습니다. Inspector 화면에서는 아직 확인하지 않았습니다.</div>
   </div>
 </section>
 
@@ -428,7 +428,7 @@ export ANTHROPIC_API_KEY=&lt;본인 키&gt;
   <div class="cols one">
     <table>
       <tr><th>단계</th><th>할 일</th><th>나와야 하는 결과</th></tr>
-      <tr><td>9-1</td><td>키 없이 <code>claude_agent.py</code>를 켜고 8단계와 같은 문장을 보냄</td><td><code>[오류] Claude 인증 정보가 없습니다...</code>로 답하고 completed</td></tr>
+      <tr><td>9-1</td><td><code>pkill -f claude_agent.py</code> 후 <code>env -u ANTHROPIC_API_KEY HOME=/tmp/no-login .venv/bin/python claude_agent.py &amp;</code>로 키와 로그인 정보 없이 켜고 8단계와 같은 문장을 보냄</td><td><code>[오류] Claude 인증 정보가 없습니다...</code>로 답하고 completed</td></tr>
       <tr><td>9-2</td><td><code>pkill -f claude_agent.py</code> 후 같은 문장을 보냄</td><td>Claude 카드를 못 읽어 후보에서 빠짐. <code>Echo Agent에 위임 중... (일치하는 태그 없음 → 기본 에이전트)</code> 후 Echo가 답함</td></tr>
       <tr><td>9-3</td><td><code>pkill -f echo_agent.py; pkill -f calc_agent.py</code> 후 아무 문장이나 보냄 (Claude도 꺼진 상태)</td><td>working 없이 <code>failed</code>와 <code>사용할 수 있는 작업 에이전트가 없습니다: ...</code></td></tr>
     </table>
@@ -448,17 +448,18 @@ export ANTHROPIC_API_KEY=&lt;본인 키&gt;
       <tr><td>카드가 <code>Fetching card…</code>에서 멈춤</td><td><code>curl localhost:9000/.well-known/agent-card.json</code>으로 에이전트가 켜져 있는지 보고, 페이지를 새로고침합니다</td></tr>
       <tr><td>브라우저에서 접속이 거부됨</td><td>토큰이 붙은 주소로 처음 열어야 합니다. Inspector를 다시 켰다면 새로 찍힌 주소를 씁니다</td></tr>
       <tr><td>Inspector가 켜지자마자 꺼짐</td><td>8080 포트를 다른 프로그램이 쓰고 있을 수 있습니다. <code>lsof -i :8080</code>으로 보고, 기존 Inspector를 끄거나 <code>--port</code>로 포트를 바꿉니다</td></tr>
-      <tr><td>메시지를 보내면 오류</td><td>Traffic 탭의 응답 원문과 <code>coord.log</code>, <code>echo.log</code> 같은 로그를 같이 봅니다</td></tr>
+      <tr><td>메시지를 보내면 오류</td><td>Traffic 탭의 응답 원문과 에이전트를 띄운 터미널의 로그를 같이 봅니다</td></tr>
       <tr><td>Stream 체크가 안 풀림</td><td>두 번 누르면 다시 켜집니다. 한 번 누르고 체크 표시가 사라졌는지 봅니다</td></tr>
     </table>
     <h3>주의할 점</h3>
     <table>
       <tr><th>항목</th><th>내용</th></tr>
-      <tr><td>Host agent</td><td>Gemini가 에이전트들에게 일을 나눠 주는 기능입니다. 켜면 보낸 메시지, 에이전트 응답, 카드 내용이 Gemini로 넘어갑니다. 사내 데이터로 테스트할 때는 쓰지 않습니다</td></tr>
+      <tr><td>Host agent</td><td>Gemini가 에이전트들에게 일을 나눠 주는 기능입니다. Gemini API 키나 Vertex AI 설정이 환경변수에 있을 때만 켜집니다. Host agent와 대화하면 보낸 메시지, 에이전트 응답, 카드 내용이 Gemini로 넘어갑니다. 사내 데이터로 테스트할 때는 쓰지 않습니다</td></tr>
+      <tr><td>Claude 에이전트</td><td>API 키를 설정하지 않아도 로그인 정보가 있으면 보낸 문장이 Claude API로 넘어갑니다. 사내 데이터를 넣지 않습니다</td></tr>
       <tr><td>접속 주소</td><td>Inspector는 127.0.0.1에서만 열립니다. <code>--host</code>를 바꾸면 다른 PC에서도 들어올 수 있으니 사내망에서는 그대로 둡니다</td></tr>
       <tr><td>버전</td><td>1.0.0-alpha.2는 정식 출시 전 버전입니다. 다음 버전에서는 화면과 옵션이 달라질 수 있습니다</td></tr>
     </table>
-    <p style="color:var(--sub)">1~7단계는 2026-12-28 Inspector 화면에서 직접 따라 하며 확인했습니다. C와 9단계는 같은 날 <code>client.py</code>로 확인했고, 그중 <code>계산 (3+4)*5</code>는 Inspector 화면에서도 확인했습니다. 글로 된 전체 설명은 <code>A2A_Inspector_사용가이드_v1.4_20261229.md</code>에 있습니다.</p>
+    <p style="color:var(--sub)">1~7단계는 2026-12-28 Inspector 화면에서 직접 따라 하며 확인했습니다. C와 9단계는 같은 날 <code>client.py</code>로 확인했고, 그중 <code>계산 (3+4)*5</code>는 Inspector 화면에서도 확인했습니다. 글로 된 전체 설명은 <code>A2A_Inspector_사용가이드_v1.5_20270101.md</code>에 있습니다.</p>
   </div>
 </section>
 </main>

@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SRC = Path(__file__).with_name('template.html')
-OUT = ROOT / 'docs' / 'A2A_Inspector_화면가이드_v1.1_20261229.html'
+OUT = ROOT / 'docs' / 'A2A_Inspector_화면가이드_v1.2_20270101.html'
 
 
 def embed(m: re.Match) -> str:
