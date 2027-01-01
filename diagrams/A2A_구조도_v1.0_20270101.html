@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A2A 구조도 v1.0 (2027-01-01)</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper: #f4f7fb;
+      --color-ink: #1a2744;
+      --color-muted: #3d4f72;
+      --font-sans: 'Geist', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui, sans-serif;
+      --font-mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    }
+    body { font-family: var(--font-sans); font-size: 13px; background: var(--color-paper); color: var(--color-ink);
+      min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 2rem 1rem; }
+    .frame { max-width: 1040px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow { font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.08em; color: var(--color-muted); margin-bottom: 0.4rem; }
+    h1 { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; margin-bottom: 0.4rem; }
+    .note { font-size: 13px; color: var(--color-muted); margin-bottom: 1rem; line-height: 1.5; }
+    .note code { font-family: var(--font-mono); font-size: 12px; }
+    svg { width: 100%; min-width: 1000px; display: block; }
+    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+
+    .explain { margin-top: 1.6rem; border-top: 1px solid #d5deeb; padding-top: 1.2rem; line-height: 1.6; }
+    .explain h2 { font-size: 15px; font-weight: 600; margin: 1.2rem 0 0.5rem; }
+    .explain h2:first-child { margin-top: 0; }
+    .explain p { margin-bottom: 0.6rem; }
+    .explain code { font-family: var(--font-mono); font-size: 12px; background: #e6ecf5; padding: 0 3px; border-radius: 3px; }
+    .explain table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-bottom: 0.8rem; }
+    .explain th { text-align: left; font-weight: 600; border-bottom: 1.5px solid var(--color-ink); padding: 5px 8px; white-space: nowrap; }
+    .explain td { border-bottom: 1px solid #d5deeb; padding: 5px 8px; vertical-align: top; }
+    .explain td:first-child { white-space: nowrap; font-weight: 600; }
+    .explain pre { font-family: var(--font-mono); font-size: 11.5px; background: #1a2744; color: #e6ecf5; padding: 10px 12px; border-radius: 6px; overflow-x: auto; margin-bottom: 0.6rem; line-height: 1.5; }
+    .explain ul { padding-left: 1.2rem; margin-bottom: 0.6rem; } .explain li { margin-bottom: 0.2rem; }
+    @media (max-width: 600px) { .explain td:first-child { white-space: normal; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">ARCHITECTURE · A2A 테스트 · v1.0 · 2027-01-01</p>
+    <h1>에이전트 4개와 A2A Inspector 구성</h1>
+    <p class="note">모든 에이전트는 <code>127.0.0.1</code>에서 돌고, 카드는 <code>/.well-known/agent-card.json</code>에서 읽습니다. Inspector는 Coordinator(9000)를 열지만 주소만 바꾸면 Echo 등 다른 카드도 열 수 있습니다.</p>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1000 552" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="a2a-architecture-title a2a-architecture-desc">
+        <title id="a2a-architecture-title">에이전트 4개와 A2A Inspector 구성</title>
+        <desc id="a2a-architecture-desc">client.py와 A2A Inspector가 Coordinator(9000)를 부르고, Coordinator가 카드의 스킬 태그로 Echo(9001), Claude(9002), Calc(9003) 중 하나를 골라 A2A로 넘기는 구성.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#3d4f72"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1b4f9c"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#f4f7fb"/>
+<rect x="656" y="96" width="320" height="368" rx="8" fill="rgba(26,39,68,0.02)" stroke="rgba(26,39,68,0.25)" stroke-width="0.8" stroke-dasharray="4,3"/>
+<rect x="668" y="88" width="192" height="16" rx="2" fill="#f4f7fb"/>
+<text x="674" y="100" fill="#4a6285" font-size="12" font-weight="500" font-family="'Geist', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui, sans-serif" text-anchor="start">작업 에이전트 · WORKER_URLS</text>
+<line x1="240" y1="200" x2="360" y2="200" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="240" y1="300" x2="360" y2="300" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 584 204 H 604 Q 612 204 612 196 V 184 Q 612 176 620 176 H 680" fill="none" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 584 248 H 620 Q 628 248 628 256 V 280 Q 628 288 636 288 H 680" fill="none" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 584 296 H 636 Q 644 296 644 304 V 392 Q 644 400 652 400 H 680" fill="none" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="254" y="178" width="92" height="16" rx="2" fill="#f4f7fb"/>
+<text x="300" y="190" fill="#3d4f72" font-size="12" font-weight="500" font-family="'Geist', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui, sans-serif" text-anchor="middle">스트리밍 전송</text>
+<rect x="250" y="278" width="100" height="16" rx="2" fill="#f4f7fb"/>
+<text x="300" y="290" fill="#3d4f72" font-size="12" font-weight="500" font-family="'Geist', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui, sans-serif" text-anchor="middle">카드·채팅 확인</text>
+<rect x="40" y="168" width="200" height="64" rx="6" fill="#f4f7fb"/>
+<rect x="40" y="168" width="200" height="64" rx="6" fill="rgba(61,79,114,0.10)" stroke="#4a6285" stroke-width="1"/>
+<rect x="48" y="176" width="32" height="12" rx="2" fill="none" stroke="rgba(26,39,68,0.25)" stroke-width="0.8"/>
+<text x="64.0" y="185" fill="#4a6285" font-size="8" font-family="'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.1em">USER</text>
+<text x="140.0" y="204" fill="#1a2744" font-size="13" font-weight="600" font-family="'Geist', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui, sans-serif" text-anchor="middle">client.py</text>
+<text x="140.0" y="219" fill="#3d4f72" font-size="10" font-family="'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle">SendStreamingMessage</text>
+<rect x="40" y="268" width="200" height="64" rx="6" fill="#f4f7fb"/>
+<rect x="40" y="268" width="200" height="64" rx="6" fill="rgba(26,39,68,0.03)" stroke="rgba(26,39,68,0.3)" stroke-width="1"/>
+<rect x="48" y="276" width="32" height="12" rx="2" fill="none" stroke="rgba(26,39,68,0.25)" stroke-width="0.8"/>
+<text x="64.0" y="285" fill="#4a6285" font-size="8" font-family="'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.1em">TOOL</text>
+<text x="140.0" y="304" fill="#1a2744" font-size="13" font-weight="600" font-family="'Geist', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui, sans-serif" text-anchor="middle">A2A Inspector</text>
+<text x="140.0" y="319" fill="#3d4f72" font-size="10" font-family="'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle">:8080 → -a localhost:9000</text>
+<rect x="360" y="156" width="224" height="188" rx="6" fill="#f4f7fb"/>
+<rect x="360" y="156" width="224" height="188" rx="6" fill="rgba(27,79,156,0.08)" stroke="#1b4f9c" stroke-width="1"/>
+<rect x="368" y="164" width="28" height="12" rx="2" fill="none" stroke="rgba(27,79,156,0.5)" stroke-width="0.8"/>
+<text x="382.0" y="173" fill="#1b4f9c" font-size="8" font-family="'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.1em">HUB</text>
+<text x="472.0" y="192" fill="#1a2744" font-size="13" font-weight="600" font-family="'Geist', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui, sans-serif" text-anchor="middle">Coordinator</text>
+<text x="472.0" y="207" fill="#3d4f72" font-size="10" font-family="'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle">:9000 · JSONRPC</text>
+<line x1="376" y1="224" x2="568" y2="224" stroke="rgba(26,39,68,0.12)" stroke-width="0.8"/>
+<text x="472" y="244" fill="#3d4f72" font-size="11" font-family="'Geist', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui, sans-serif" text-anchor="middle">스킬 delegate · 태그 orchestration</text>
+<text x="472" y="268" fill="#1a2744" font-size="11" font-family="'Geist', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui, sans-serif" text-anchor="middle">요청마다 작업 에이전트 카드 조회</text>
+<text x="472" y="286" fill="#1a2744" font-size="11" font-family="'Geist', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui, sans-serif" text-anchor="middle">태그가 가장 많이 맞는 곳 선택</text>
+<text x="472" y="304" fill="#1a2744" font-size="11" font-family="'Geist', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui, sans-serif" text-anchor="middle">일치 없으면 기본 Echo :9001</text>
+<text x="472" y="328" fill="#4a6285" font-size="10" font-family="'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle">:51 · :63 · :79</text>
+<rect x="680" y="128" width="272" height="96" rx="6" fill="#f4f7fb"/>
+<rect x="680" y="128" width="272" height="96" rx="6" fill="#ffffff" stroke="#1a2744" stroke-width="1"/>
+<rect x="688" y="136" width="44" height="12" rx="2" fill="none" stroke="rgba(26,39,68,0.25)" stroke-width="0.8"/>
+<text x="710.0" y="145" fill="#4a6285" font-size="8" font-family="'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.1em">WORKER</text>
+<text x="816.0" y="164" fill="#1a2744" font-size="13" font-weight="600" font-family="'Geist', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui, sans-serif" text-anchor="middle">Echo Agent</text>
+<text x="816.0" y="179" fill="#3d4f72" font-size="10" font-family="'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle">:9001 · skill echo</text>
+<text x="816" y="198" fill="#1a2744" font-size="11" font-family="'Geist', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui, sans-serif" text-anchor="middle">태그 echo · 따라 · 반복 · 그대로</text>
+<text x="816" y="214" fill="#3d4f72" font-size="11" font-family="'Geist', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui, sans-serif" text-anchor="middle">일치 없을 때 기본 에이전트</text>
+<rect x="680" y="240" width="272" height="96" rx="6" fill="#f4f7fb"/>
+<rect x="680" y="240" width="272" height="96" rx="6" fill="#ffffff" stroke="#1a2744" stroke-width="1"/>
+<rect x="688" y="248" width="44" height="12" rx="2" fill="none" stroke="rgba(26,39,68,0.25)" stroke-width="0.8"/>
+<text x="710.0" y="257" fill="#4a6285" font-size="8" font-family="'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.1em">WORKER</text>
+<text x="816.0" y="276" fill="#1a2744" font-size="13" font-weight="600" font-family="'Geist', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui, sans-serif" text-anchor="middle">Claude Agent</text>
+<text x="816.0" y="291" fill="#3d4f72" font-size="10" font-family="'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle">:9002 · skill answer → Claude API</text>
+<text x="816" y="310" fill="#1a2744" font-size="11" font-family="'Geist', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui, sans-serif" text-anchor="middle">태그 claude · 설명 · 질문 · 요약 · 알려</text>
+<text x="816" y="326" fill="#3d4f72" font-size="11" font-family="'Geist', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui, sans-serif" text-anchor="middle">ANTHROPIC_API_KEY 필요</text>
+<rect x="680" y="352" width="272" height="96" rx="6" fill="#f4f7fb"/>
+<rect x="680" y="352" width="272" height="96" rx="6" fill="#ffffff" stroke="#1a2744" stroke-width="1"/>
+<rect x="688" y="360" width="44" height="12" rx="2" fill="none" stroke="rgba(26,39,68,0.25)" stroke-width="0.8"/>
+<text x="710.0" y="369" fill="#4a6285" font-size="8" font-family="'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.1em">WORKER</text>
+<text x="816.0" y="388" fill="#1a2744" font-size="13" font-weight="600" font-family="'Geist', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui, sans-serif" text-anchor="middle">Calc Agent</text>
+<text x="816.0" y="403" fill="#3d4f72" font-size="10" font-family="'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace" text-anchor="middle">:9003 · skill calculate</text>
+<text x="816" y="422" fill="#1a2744" font-size="11" font-family="'Geist', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui, sans-serif" text-anchor="middle">태그 계산 · calc · 더하기 · 빼기 · 곱하기</text>
+<text x="816" y="438" fill="#3d4f72" font-size="11" font-family="'Geist', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui, sans-serif" text-anchor="middle">나누기 · + · * · / · × · ÷</text>
+<line x1="40" y1="488" x2="960" y2="488" stroke="rgba(26,39,68,0.1)" stroke-width="0.8"/>
+<text x="40" y="508" fill="#4a6285" font-size="12" font-weight="500" font-family="'Geist', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui, sans-serif" text-anchor="start">범례</text>
+<line x1="88" y1="504" x2="116" y2="504" stroke="#3d4f72" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="124" y="508" fill="#3d4f72" font-size="12" font-family="'Geist', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui, sans-serif" text-anchor="start">A2A 호출 (JSON-RPC)</text>
+<rect x="288" y="498" width="28" height="12" rx="2" fill="rgba(27,79,156,0.08)" stroke="#1b4f9c" stroke-width="1"/>
+<text x="324" y="508" fill="#3d4f72" font-size="12" font-family="'Geist', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui, sans-serif" text-anchor="start">중계 에이전트</text>
+<rect x="432" y="498" width="28" height="12" rx="2" fill="rgba(26,39,68,0.02)" stroke="rgba(26,39,68,0.25)" stroke-width="0.8" stroke-dasharray="4,3"/>
+<text x="468" y="508" fill="#3d4f72" font-size="12" font-family="'Geist', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui, sans-serif" text-anchor="start">Coordinator가 고르는 대상</text>
+      </svg>
+    </div>
+    <section class="explain">
+      <h2>한 줄로 보면</h2>
+      <p>부르는 쪽(client.py, Inspector)은 Coordinator 주소 하나만 압니다. 작업 에이전트 세 개는 서로를 모르고, Coordinator만 이들을 찾아 일을 나눠 줍니다. 그림의 화살표는 모두 HTTP 위의 A2A 호출(JSON-RPC)입니다.</p>
+      <h2>상자별 역할</h2>
+      <table>
+        <tr><th>상자</th><th>역할</th><th>파일</th></tr>
+        <tr><td>client.py</td><td>사용자 역할. 문장 하나를 Coordinator에 보내고 진행 상황을 출력합니다.</td><td><code>client.py</code></td></tr>
+        <tr><td>A2A Inspector</td><td>브라우저에서 카드를 검사하고 채팅으로 메시지를 보내는 확인 도구. 실제 JSON 송수신은 Traffic 탭에서 봅니다.</td><td><code>tools/inspector-dl/</code></td></tr>
+        <tr><td>Coordinator</td><td>중계 에이전트. 요청을 받으면 작업 에이전트 카드를 읽고, 태그로 하나를 골라 넘기고, 답을 결과물로 묶습니다. 직접 계산하거나 답하지는 않습니다.</td><td><code>coordinator_agent.py</code></td></tr>
+        <tr><td>Echo</td><td>받은 문장 앞에 <code>ECHO:</code>를 붙여 돌려줍니다. 맞는 태그가 없을 때 일을 받는 기본 에이전트입니다.</td><td><code>echo_agent.py</code></td></tr>
+        <tr><td>Claude</td><td>질문을 Claude API에 보내 짧게 답합니다. API 키가 없으면 오류 문장으로 답합니다.</td><td><code>claude_agent.py</code></td></tr>
+        <tr><td>Calc</td><td>문장 속 사칙연산 식을 계산합니다. 키 없이 동작합니다.</td><td><code>calc_agent.py</code></td></tr>
+      </table>
+      <h2>읽는 법</h2>
+      <ul>
+        <li>상자 안 <code>:9001</code> 같은 숫자는 포트입니다. 모두 내 PC(<code>127.0.0.1</code>)에서 돕니다.</li>
+        <li><code>skill echo</code>처럼 적힌 것은 카드에 적힌 스킬 id이고, "태그" 줄이 Coordinator가 고를 때 보는 단어입니다.</li>
+        <li>Coordinator 상자의 <code>:51 · :63 · :79</code>는 <code>coordinator_agent.py</code>에서 카드 조회(discover), 고르기(choose), 전달(send)이 있는 줄입니다.</li>
+        <li>점선 상자(작업 에이전트)가 Coordinator가 고를 수 있는 후보 목록이고, 환경변수 <code>WORKER_URLS</code>로 정합니다.</li>
+      </ul>
+      <h2>바꿔 보고 싶을 때</h2>
+      <table>
+        <tr><th>하고 싶은 것</th><th>방법</th><th>다시 켤 것</th></tr>
+        <tr><td>태그 바꾸기</td><td>해당 에이전트 파일의 <code>AgentSkill(tags=[...])</code> 수정</td><td>그 에이전트만. Coordinator는 매번 카드를 새로 읽음</td></tr>
+        <tr><td>기본 에이전트 바꾸기</td><td><code>DEFAULT_WORKER_URL</code> 환경변수</td><td>Coordinator</td></tr>
+        <tr><td>에이전트 하나 더 붙이기</td><td>카드가 있는 새 에이전트를 만들고 주소를 <code>WORKER_URLS</code>에 추가</td><td>Coordinator (목록은 켤 때 한 번 읽음)</td></tr>
+        <tr><td>고르지 않고 한 곳에만 보내기</td><td><code>WORKER_URL</code> 환경변수</td><td>Coordinator</td></tr>
+      </table>
+
+    </section>
+  </div>
+</body>
+</html>
