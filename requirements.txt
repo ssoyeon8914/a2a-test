@@ -1,0 +1,9 @@
+# 에이전트 실행
+a2a-sdk[http-server]==1.4.1
+anthropic==2.25.0
+httpx==0.29.0
+starlette==1.11.2
+uvicorn==0.58.0
+
+# 검토 문서 HTML 빌드 (tools/review-html)
+Markdown==3.11.5

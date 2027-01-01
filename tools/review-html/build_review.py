@@ -8,8 +8,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-SRC = ROOT / 'A2A_연동표준_검토_v1.2_20270101.md'
-OUT = ROOT / 'A2A_연동표준_검토_v1.2_20270101.html'
+SRC = ROOT / 'docs' / 'A2A_연동표준_검토_v1.2_20270101.md'
+OUT = ROOT / 'docs' / 'A2A_연동표준_검토_v1.2_20270101.html'
 VERSION = 'v1.2'
 
 t = SRC.read_text(encoding='utf-8')

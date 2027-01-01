@@ -1,7 +1,16 @@
-# A2A 에이전트 협업 테스트 (v1.15, 2027-01-01)
+# A2A 에이전트 협업 테스트 (v1.16, 2027-01-01)
 
 구성: client.py → **Coordinator(9000)** → 카드로 골라 A2A 호출 → **Echo(9001)** / **Claude(9002)** / **Calc(9003)**
 SDK: `a2a-sdk` 1.4.1 (Python 3.12 venv), 프로토콜 1.0, JSON-RPC 바인딩
+
+## 설치
+
+저장소를 새로 받았을 때 한 번만 합니다. Python 3.12가 필요합니다.
+
+```bash
+python3.12 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+```
 
 ## 실행
 
@@ -71,16 +80,19 @@ Coordinator(9000)와 Echo(9001)를 각각 열어 카드 검증과 메시지 송�
 | calc_agent.py | 문장 속 사칙연산 식을 계산 (포트 9003, 키 불필요). 거듭제곱은 막아 둠 |
 | claude_agent.py | 받은 질문을 Claude API에 보내 답을 Message로 돌려줌 (포트 9002) |
 | client.py | Coordinator 카드를 조회한 뒤 스트리밍으로 전송하고 이벤트를 출력 |
+| requirements.txt | 실행과 문서 빌드에 쓰는 Python 패키지와 버전 |
+| docs/ | 가이드, 검토 문서, 작업 기록. 그림은 `docs/diagrams/`, 캡처는 `docs/screenshots/` |
+| tools/ | HTML 문서 빌드 스크립트와 A2A Inspector |
 
 ## 관련 문서
 
 | 문서 | 내용 |
 |---|---|
-| [A2A Inspector 사용 가이드](A2A_Inspector_사용가이드_v1.4_20261229.md) | Inspector 설치와 사용법, 단계별 테스트 입력값과 기대 결과, 캡처 12장 |
-| [A2A Inspector 화면 가이드 (HTML)](A2A_Inspector_화면가이드_v1.1_20261229.html) | 캡처 위 번호를 따라 단계별로 진행하는 HTML 가이드 |
-| [A2A 순서도](diagrams/A2A_순서도_v1.2_20270101.html) | A2A 기본 개념(카드, Message와 Part, Task, context ID, Artifact, 결과 받는 방법)과 요청 하나가 client → Coordinator → Calc를 오가는 9단계, 코드 위치 |
-| [A2A 구조도](diagrams/A2A_구조도_v1.2_20270101.html) | 에이전트 4개와 Inspector의 역할, 포트, 스킬 태그, 바꿔 보는 방법 |
-| [A2A 상태도](diagrams/A2A_상태도_v1.2_20270101.html) | Task가 submitted → working → completed/failed로 바뀌는 과정, 실패 조건, 끝 상태와 멈춤 상태 구분 |
-| [A2A 테스트 작업 기록](A2A_테스트_작업기록_v1.20_20270101.md) | 이 테스트를 만들면서 요청한 내용과 처리 결과를 순서대로 적은 기록 |
-| [A2A 연동 표준 채택 검토](A2A_연동표준_검토_v1.2_20270101.md) | 다른 서비스 에이전트와의 연동 규격을 A2A로 통일할 때 정해야 할 것과 개선 방안 |
-| [A2A 연동 표준 채택 검토 (HTML)](A2A_연동표준_검토_v1.2_20270101.html) | 같은 내용을 구획별 색 띠와 목차로 읽기 편하게 만든 HTML판 |
+| [A2A Inspector 사용 가이드](docs/A2A_Inspector_사용가이드_v1.4_20261229.md) | Inspector 설치와 사용법, 단계별 테스트 입력값과 기대 결과, 캡처 12장 |
+| [A2A Inspector 화면 가이드 (HTML)](docs/A2A_Inspector_화면가이드_v1.1_20261229.html) | 캡처 위 번호를 따라 단계별로 진행하는 HTML 가이드 |
+| [A2A 순서도](docs/diagrams/A2A_순서도_v1.2_20270101.html) | A2A 기본 개념(카드, Message와 Part, Task, context ID, Artifact, 결과 받는 방법)과 요청 하나가 client → Coordinator → Calc를 오가는 9단계, 코드 위치 |
+| [A2A 구조도](docs/diagrams/A2A_구조도_v1.2_20270101.html) | 에이전트 4개와 Inspector의 역할, 포트, 스킬 태그, 바꿔 보는 방법 |
+| [A2A 상태도](docs/diagrams/A2A_상태도_v1.2_20270101.html) | Task가 submitted → working → completed/failed로 바뀌는 과정, 실패 조건, 끝 상태와 멈춤 상태 구분 |
+| [A2A 테스트 작업 기록](docs/A2A_테스트_작업기록_v1.20_20270101.md) | 이 테스트를 만들면서 요청한 내용과 처리 결과를 순서대로 적은 기록 |
+| [A2A 연동 표준 채택 검토](docs/A2A_연동표준_검토_v1.2_20270101.md) | 다른 서비스 에이전트와의 연동 규격을 A2A로 통일할 때 정해야 할 것과 개선 방안 |
+| [A2A 연동 표준 채택 검토 (HTML)](docs/A2A_연동표준_검토_v1.2_20270101.html) | 같은 내용을 구획별 색 띠와 목차로 읽기 편하게 만든 HTML판 |

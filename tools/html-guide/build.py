@@ -9,11 +9,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 SRC = Path(__file__).with_name('template.html')
-OUT = ROOT / 'A2A_Inspector_화면가이드_v1.1_20261229.html'
+OUT = ROOT / 'docs' / 'A2A_Inspector_화면가이드_v1.1_20261229.html'
 
 
 def embed(m: re.Match) -> str:
-    path = ROOT / m.group(1)
+    path = ROOT / 'docs' / m.group(1)
     data = base64.b64encode(path.read_bytes()).decode()
     return f'<img src="data:image/png;base64,{data}" alt="{path.name}">'
 
