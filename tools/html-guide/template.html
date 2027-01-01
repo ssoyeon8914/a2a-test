@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A2A Inspector 화면 가이드 v1.2 (2027-01-01)</title>
+<title>A2A Inspector 화면 가이드 v1.3 (2027-01-02)</title>
 <style>
   :root {
     --fg: #1d2329; --sub: #5b6670; --line: #e3e7eb; --bg: #f6f7f9;
@@ -83,7 +83,7 @@
 <div class="wrap">
 <nav id="nav">
   <div class="brand">A2A Inspector 화면 가이드</div>
-  <div class="ver">v1.2 · 2027-01-01</div>
+  <div class="ver">v1.3 · 2027-01-02</div>
   <div class="prog"><i id="progbar"></i></div>
   <div class="grp">시작하기</div>
   <a href="#s-run"><span class="dot"></span>0. 실행</a>
@@ -109,7 +109,7 @@
 <main>
 <header class="top">
   <h1>A2A Inspector 화면 가이드</h1>
-  <p>v1.2 · 2027-01-01 · a2a-inspector 1.0.0-alpha.2 (macOS arm64) 기준</p>
+  <p>v1.3 · 2027-01-02 · a2a-inspector 1.0.0-alpha.2 (macOS arm64) 기준</p>
   <p>Inspector 화면을 옆에 띄워 두고 위에서부터 따라 하면 됩니다. 사진의 주황 번호는 왼쪽 순서 번호와 같습니다. 한 단계를 마치면 오른쪽 위 <b>완료</b>에 체크해 두세요. 체크 상태는 이 브라우저에 남습니다.</p>
 </header>
 
@@ -408,17 +408,28 @@ tools/inspector-dl/a2a-inspector -a localhost:9000</pre>
 <!-- 8 -->
 <section class="step" id="s8">
   <div class="head"><span class="tag opt">8</span><h2>Claude 연결 (API 키나 로그인 정보가 있을 때)</h2><label><input type="checkbox"> 완료</label></div>
-  <div class="cols one">
+  <div class="cols">
+    <div>
     <ol class="todo">
       <li data-k="1">터미널에서 Claude 에이전트만 끄고, 키를 넣어 다시 켭니다. 키는 채팅이나 문서에 붙여 넣지 말고 본인 터미널에서만 설정합니다. <code>~/.config/anthropic</code>에 로그인 정보가 있으면 이 순서는 건너뛰어도 됩니다.
 <pre>pkill -f claude_agent.py
 export ANTHROPIC_API_KEY=&lt;본인 키&gt;
 .venv/bin/python claude_agent.py &amp;</pre></li>
       <li data-k="2">Coordinator는 다시 켜지 않아도 됩니다. 요청마다 카드를 새로 읽기 때문입니다.</li>
-      <li data-k="3">Inspector에서 Coordinator를 고르고 <code>A2A 프로토콜을 한 문장으로 설명해줘</code>를 보냅니다.</li>
+      <li data-n="3">SAVED AGENTS에서 <b>Coordinator Agent</b>를 누릅니다.</li>
+      <li data-n="4">Chat 입력칸에 <code>A2A 프로토콜을 한 문장으로 설명해줘</code>를 적고 <b>Send</b>를 누릅니다.</li>
+      <li data-n="5">Artifact 칸에 Claude의 답이 담겨 옵니다.</li>
     </ol>
     <div class="check"><b>확인</b> · working에 <code>Claude Agent에 위임 중... (태그 일치: 설명)</code>, Artifact에 <code>[Coordinator 정리] Claude Agent 응답 = …</code> 형태로 Claude의 한국어 답.</div>
-    <div class="note">2027-01-01에 로그인 정보로 <code>client.py</code>에서 답변을 확인했습니다. Inspector 화면에서는 아직 확인하지 않았습니다.</div>
+    <div class="note">2027-01-02에 API 키 대신 로그인 정보로 확인했습니다. 1번의 키 설정 방법은 아직 확인하지 않았습니다.</div>
+    </div>
+    <div class="shots">
+      <figure><div class="shot">{{img:screenshots/step8_claude_answer.png}}
+        <i class="hl" data-n="3" style="--x:1%;--y:48.2%;--w:17.4%;--h:10.8%"></i>
+        <i class="hl" data-n="4" style="--x:72%;--y:81.8%;--w:26.7%;--h:8.6%"></i>
+        <i class="hl" data-n="5" style="--x:72%;--y:31%;--w:26.7%;--h:27.2%"></i>
+      </div><figcaption>step8_claude_answer.png · 답변을 받은 뒤 (2027-01-02 찍음). submitted와 working은 위로 올리면 보입니다.</figcaption></figure>
+    </div>
   </div>
 </section>
 
@@ -459,7 +470,7 @@ export ANTHROPIC_API_KEY=&lt;본인 키&gt;
       <tr><td>접속 주소</td><td>Inspector는 127.0.0.1에서만 열립니다. <code>--host</code>를 바꾸면 다른 PC에서도 들어올 수 있으니 사내망에서는 그대로 둡니다</td></tr>
       <tr><td>버전</td><td>1.0.0-alpha.2는 정식 출시 전 버전입니다. 다음 버전에서는 화면과 옵션이 달라질 수 있습니다</td></tr>
     </table>
-    <p style="color:var(--sub)">1~7단계는 2026-12-28 Inspector 화면에서 직접 따라 하며 확인했습니다. C와 9단계는 같은 날 <code>client.py</code>로 확인했고, 그중 <code>계산 (3+4)*5</code>는 Inspector 화면에서도 확인했습니다. 글로 된 전체 설명은 <code>A2A_Inspector_사용가이드_v1.5_20270101.md</code>에 있습니다.</p>
+    <p style="color:var(--sub)">1~7단계는 2026-12-28 Inspector 화면에서 직접 따라 하며 확인했습니다. C와 9단계는 같은 날 <code>client.py</code>로 확인했고, 그중 <code>계산 (3+4)*5</code>는 Inspector 화면에서도 확인했습니다. 8단계는 2027-01-02 Inspector 화면에서 확인했습니다. 글로 된 전체 설명은 <b>A2A Inspector 사용 가이드</b>(md) 최신 판에 있습니다.</p>
   </div>
 </section>
 </main>

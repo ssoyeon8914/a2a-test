@@ -1,4 +1,4 @@
-# A2A 에이전트 협업 테스트 (v1.16, 2027-01-01)
+# A2A 에이전트 협업 테스트 (v1.17, 2027-01-02)
 
 구성: client.py → **Coordinator(9000)** → 카드로 골라 A2A 호출 → **Echo(9001)** / **Claude(9002)** / **Calc(9003)**
 SDK: `a2a-sdk` 1.4.1 (Python 3.12 venv), 프로토콜 1.0, JSON-RPC 바인딩
@@ -99,8 +99,8 @@ a2a-test/
 ├── calc_agent.py            # 9003
 ├── docs/                    # 가이드, 검토 문서, 작업 기록
 │   ├── diagrams/            # 순서도, 구조도, 상태도 (HTML)
-│   ├── screenshots/         # Inspector 캡처 12장
-│   └── archive/             # 가이드의 옛 판
+│   ├── screenshots/         # Inspector 캡처 13장
+│   └── archive/             # 가이드와 작업 기록의 옛 판
 └── tools/
     ├── html-guide/          # 화면 가이드 HTML 빌드
     ├── review-html/         # 연동 표준 검토 HTML 빌드
@@ -123,7 +123,7 @@ a2a-test/
 | 위치 | 내용 |
 |---|---|
 | `docs/` | 문서별 설명은 아래 [관련 문서](#관련-문서) 표에 있음 |
-| `docs/screenshots/` | 사용 가이드(md)와 화면 가이드(HTML)에 들어가는 캡처. `step1`~`step7`, `stepC`는 가이드의 단계 번호 |
+| `docs/screenshots/` | 사용 가이드(md)와 화면 가이드(HTML)에 들어가는 캡처. `step1`~`step8`, `stepC`는 가이드의 단계 번호 |
 | `tools/html-guide/` | `build.py`가 `template.html`에 캡처를 넣어 화면 가이드 HTML을 만듦 |
 | `tools/review-html/` | `build_review.py`가 검토 문서 md를 HTML로 바꿈. `build.py`(변환), `template.html`(양식), `config.json`(머리말·색 띠 설정), `figure.html`(그림)을 함께 씀 |
 | `tools/inspector-dl/` | Inspector 실행 파일을 두는 곳. 저장소에는 라이선스, 설명서, 체크섬만 있음 |
@@ -148,11 +148,11 @@ HTML 문서는 직접 고치지 말고 원본을 고친 뒤 다시 만듭니다.
 
 | 문서 | 내용 |
 |---|---|
-| [A2A Inspector 사용 가이드](docs/A2A_Inspector_사용가이드_v1.5_20270101.md) | Inspector 사용법, 단계별 테스트 입력값과 기대 결과, 캡처 12장 |
-| [A2A Inspector 화면 가이드 (HTML)](docs/A2A_Inspector_화면가이드_v1.2_20270101.html) | 캡처 위 번호를 따라 단계별로 진행하는 HTML 가이드 |
+| [A2A Inspector 사용 가이드](docs/A2A_Inspector_사용가이드_v1.6_20270102.md) | Inspector 사용법, 단계별 테스트 입력값과 기대 결과, 캡처 13장 |
+| [A2A Inspector 화면 가이드 (HTML)](docs/A2A_Inspector_화면가이드_v1.3_20270102.html) | 캡처 위 번호를 따라 단계별로 진행하는 HTML 가이드 |
 | [A2A 순서도](docs/diagrams/A2A_순서도_v1.2_20270101.html) | A2A 기본 개념(카드, Message와 Part, Task, context ID, Artifact, 결과 받는 방법)과 요청 하나가 client → Coordinator → Calc를 오가는 9단계, 코드 위치 |
 | [A2A 구조도](docs/diagrams/A2A_구조도_v1.2_20270101.html) | 에이전트 4개와 Inspector의 역할, 포트, 스킬 태그, 바꿔 보는 방법 |
 | [A2A 상태도](docs/diagrams/A2A_상태도_v1.2_20270101.html) | Task가 submitted → working → completed/failed로 바뀌는 과정, 실패 조건, 끝 상태와 멈춤 상태 구분 |
-| [A2A 테스트 작업 기록](docs/A2A_테스트_작업기록_v1.20_20270101.md) | 이 테스트를 만들면서 요청한 내용과 처리 결과를 순서대로 적은 기록 |
+| [A2A 테스트 작업 기록](docs/A2A_테스트_작업기록_v1.21_20270102.md) | 이 테스트를 만들면서 요청한 내용과 처리 결과를 순서대로 적은 기록 |
 | [A2A 연동 표준 채택 검토](docs/A2A_연동표준_검토_v1.2_20270101.md) | 다른 서비스 에이전트와의 연동 규격을 A2A로 통일할 때 정해야 할 것과 개선 방안 |
 | [A2A 연동 표준 채택 검토 (HTML)](docs/A2A_연동표준_검토_v1.2_20270101.html) | 같은 내용을 구획별 색 띠와 목차로 읽기 편하게 만든 HTML판 |

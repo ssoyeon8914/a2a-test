@@ -139,9 +139,9 @@ Inspector는 기본적으로 127.0.0.1에서만 열립니다. `--host`로 다른
 | 2 | Chat 입력란 | `안녕하세요` → Send | submitted → working → Artifact `[Coordinator 정리] Echo Agent 응답 = ECHO: 안녕하세요` → completed |
 | 3~7 | 아래 "3~7단계 상세 절차" 참고 | | |
 
-![1단계: Coordinator 카드](screenshots/step1_coord_card.png)
+![1단계: Coordinator 카드](../screenshots/step1_coord_card.png)
 
-![2단계: Coordinator에 안녕하세요를 보낸 결과](screenshots/step2_coord_chat.png)
+![2단계: Coordinator에 안녕하세요를 보낸 결과](../screenshots/step2_coord_chat.png)
 
 ### 3~7단계 상세 절차
 
@@ -155,7 +155,7 @@ Inspector는 기본적으로 127.0.0.1에서만 열립니다. `--host`로 다른
 
 확인: SAVED AGENTS 목록에 `Echo Agent`가 추가되고, 그 아래에 `v1.0 · No problems`가 표시됩니다. 가운데 영역은 Echo Agent 카드로 바뀝니다.
 
-![3단계: Echo 추가 후](screenshots/step3_echo_added.png)
+![3단계: Echo 추가 후](../screenshots/step3_echo_added.png)
 
 #### 4단계. Echo에 메시지 보내기
 
@@ -165,7 +165,7 @@ Inspector는 기본적으로 127.0.0.1에서만 열립니다. `--host`로 다른
 
 확인: `Agent · Message · No problems` 응답 하나만 오고, 내용은 `ECHO: echo test`입니다. Coordinator와 달리 submitted, working 같은 상태 표시가 없습니다. Echo는 작업(Task)을 만들지 않고 바로 답하기 때문입니다.
 
-![4단계: Echo 응답](screenshots/step4_echo_chat.png)
+![4단계: Echo 응답](../screenshots/step4_echo_chat.png)
 
 #### 5단계. Stream 끄고 보내기
 
@@ -176,7 +176,7 @@ Inspector는 기본적으로 127.0.0.1에서만 열립니다. `--host`로 다른
 
 확인: 응답이 `Agent · Task · completed` 하나로 오고, 그 안에 `완료`와 Artifact `[Coordinator 정리] Echo Agent 응답 = ECHO: stream off`가 함께 들어 있습니다. 내가 보낸 메시지 옆의 `stream` 표시도 없습니다.
 
-![5단계: Stream 끄고 보낸 결과](screenshots/step5_stream_off.png)
+![5단계: Stream 끄고 보낸 결과](../screenshots/step5_stream_off.png)
 
 #### 6단계. 잘못된 요청을 고쳐 다시 보내기
 
@@ -184,32 +184,32 @@ Inspector는 기본적으로 127.0.0.1에서만 열립니다. `--host`로 다른
 2. 5단계에서 Stream을 켜고 보낸 요청, 즉 `200  POST /  … · 4 events` 줄을 누릅니다. 맨 위 줄(이벤트 수 없음)은 Stream을 끄고 보낸 요청입니다.
 3. 펼쳐진 상세 화면에서 **Edit and resend**를 누릅니다. Method, URL, Headers, Body 편집칸이 나옵니다.
 
-   ![6단계: Traffic 상세](screenshots/step6a_traffic_detail.png)
+   ![6단계: Traffic 상세](../screenshots/step6a_traffic_detail.png)
 
-   ![6단계: Edit and resend 편집칸](screenshots/step6b_edit_resend.png)
+   ![6단계: Edit and resend 편집칸](../screenshots/step6b_edit_resend.png)
 
 4. **Body** 칸에서 `"method": "SendStreamingMessage"`를 찾아 `"method": "WrongMethod"`로 고칩니다. 다른 부분은 그대로 둡니다.
 5. Body 아래 **Send**를 누릅니다. Close 버튼 옆에 있는 Send입니다.
 
 확인: 편집칸 아래에 `Resent · Error · MethodNotFoundError`, `code -32601`, `Method not found`가 표시됩니다. 에이전트가 없는 메서드를 규격대로 거절한 것입니다. Chat 탭으로 돌아가 보면 이 요청은 대화에 추가되지 않았습니다.
 
-![6단계: 다시 보낸 결과](screenshots/step6c_method_not_found.png)
+![6단계: 다시 보낸 결과](../screenshots/step6c_method_not_found.png)
 
 #### 7단계. 카드 복사본 편집
 
 1. 가운데 카드 영역에서 Coordinator Agent 제목 아래의 **Edit a copy**를 누릅니다.
 2. 카드 JSON 편집기가 열립니다. 이때 SAVED AGENTS 맨 아래에 `Coordinator Agent · Card in the catalog` 항목이 새로 생깁니다. 이것이 복사본입니다.
 
-   ![7단계: 편집기를 연 직후](screenshots/step7a_edit_copy.png)
+   ![7단계: 편집기를 연 직후](../screenshots/step7a_edit_copy.png)
 
 3. 편집기 2번째 줄 `"name": "Coordinator Agent",`를 클릭하고 줄 전체를 지웁니다. 마우스로 줄을 드래그해 Delete 키를 누르거나, 줄을 클릭한 뒤 ⌘+Shift+K를 누릅니다.
 4. 1번째 줄 왼쪽에 생긴 빨간 점에 마우스를 올립니다.
 
 확인: 제목 아래 배지가 `No problems`에서 `1 error`, `Unsaved changes`로 바뀝니다. 빨간 점의 설명은 `name: Required field "name" is missing.`입니다.
 
-![7단계: name 줄을 지운 뒤](screenshots/step7b_name_removed.png)
+![7단계: name 줄을 지운 뒤](../screenshots/step7b_name_removed.png)
 
-![7단계: 빨간 점 설명](screenshots/step7c_error_tooltip.png)
+![7단계: 빨간 점 설명](../screenshots/step7c_error_tooltip.png)
 
 마무리:
 
@@ -242,7 +242,7 @@ Inspector에서 **Coordinator Agent**를 선택하고 Chat 입력칸에 아래 �
 
 Calc 카드도 확인하려면 왼쪽 Agent card URL에 `localhost:9003`을 넣고 Add를 누릅니다. `v1.0 · No problems`가 표시되면 정상입니다.
 
-![C단계: Calc에 위임한 결과](screenshots/stepC_routing_calc.png)
+![C단계: Calc에 위임한 결과](../screenshots/stepC_routing_calc.png)
 
 ### Claude 연결 테스트 (선택)
 
