@@ -90,6 +90,7 @@ a{color:inherit}
 .pl.t-red{background:var(--red);border-color:var(--red);color:var(--onred)}
 .pl:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 @media(min-width:900px){.nav{position:sticky;top:0}}
+.nav .scroll.more-r{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 56px),transparent)}.nav .scroll.more-l{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(to left,#000 calc(100% - 56px),transparent)}.nav .scroll.more-l.more-r{-webkit-mask-image:linear-gradient(to right,transparent,#000 56px,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(to right,transparent,#000 56px,#000 calc(100% - 56px),transparent)}
 </style>
 <nav class="nav" aria-label="부 이동"><div class="scroll"><a href="#p1" class="pl t-red">먼저 정할 것</a><a href="#p2" class="pl t-soft">검토 근거</a><a href="#p3" class="pl t-blk">분야별 항목</a><a href="#p4" class="pl t-red">개선 방안</a><a href="#p5" class="pl t-blk">코드 변경</a><a href="#p6" class="pl t-soft">다음 단계</a></div></nav>
 
@@ -654,6 +655,15 @@ tbody tr:hover{background:var(--soft)}
     }
   }, { rootMargin: '-80px 0px -70% 0px' });
   for (const id of map.keys()) { const el = document.getElementById(id); if (el) io.observe(el); }
+  const bar = document.querySelector('.nav .scroll');
+  const edge = () => {
+    const x = bar.scrollLeft, max = bar.scrollWidth - bar.clientWidth;
+    bar.classList.toggle('more-l', x > 2);
+    bar.classList.toggle('more-r', x < max - 2);
+  };
+  bar.addEventListener('scroll', edge, { passive: true });
+  addEventListener('resize', edge);
+  edge();
 }
 </script>
 </body>
